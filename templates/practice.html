@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ทำแบบทดสอบ | MathMentor AI</title>
+<link rel="stylesheet" href="/static/css/Quiz.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="quiz-card">
+  <div class="topbar">
+    <a href="/dashboard" class="exit-link">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      ออกจากแบบทดสอบ
+    </a>
+    <!-- ปุ่มตั้งค่าเดิมลิงก์ไป settings.html ที่ไม่มีอยู่จริง — การตั้งค่าอยู่ที่หน้า Dashboard ที่เดียว -->
+  </div>
+
+  <div class="nav-strip-wrap">
+    <div class="nav-strip" id="navStrip"></div>
+    <div class="scroll-hint">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+
+  <div class="meta-row">
+    <div class="meta-left">
+      ข้อ <b id="qCurrent">1</b> จาก <b id="qTotal">30</b><br>
+      บท: <span id="chapterName">(.....)</span> &nbsp;&nbsp; ระดับ: <span id="levelName">(.....)</span>
+    </div>
+    <div class="timer">
+      เวลานับตั้งแต่เริ่มทำ<br>
+      <span class="clock" id="clock">00:00</span>
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label"><span>ความคืบหน้า</span><span id="progressPct">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  </div>
+
+  <div class="question-block">
+    <div class="question-label">โจทย์</div>
+    <div class="question-text" id="questionText">(........................)</div>
+  </div>
+
+  <div class="choices" id="choicesWrap"></div>
+
+  <div class="bottom-bar">
+    <button class="nav-btn" id="backBtn">← ย้อนกลับ</button>
+    <button class="nav-btn" id="skipBtn">ข้าม →</button>
+  </div>
+</div>
+<script src="/static/js/api.js"></script>
+<script src="/static/js/Quiz.js"></script>
+</body>
+</html>

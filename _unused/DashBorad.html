@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard</title>
+<link rel="stylesheet" href="DashBorad.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand"><span class="logo-dot"></span> A-Level Math Tutor</div>
+    <nav class="side-nav">
+      <button class="side-link active"><span class="dot-ico"></span> Dashboard</button>
+      <button class="side-link" onclick="sendPrompt && sendPrompt('ออกแบบหน้าสรุปเนื้อหาให้หน่อย')"><span class="dot-ico"></span> สรุปเนื้อหา</button>
+      <button class="side-link" onclick="sendPrompt && sendPrompt('ออกแบบหน้าคลังข้อสอบให้หน่อย')"><span class="dot-ico"></span> คลังข้อสอบ</button>
+      <button class="side-link" onclick="sendPrompt && sendPrompt('ออกแบบหน้าวิเคราะห์จุดอ่อนให้หน่อย')"><span class="dot-ico"></span> วิเคราะห์จุดอ่อน</button>
+      <button class="side-link" onclick="sendPrompt && sendPrompt('ออกแบบหน้า To Do List ให้หน่อย')"><span class="dot-ico"></span> To Do list</button>
+    </nav>
+    <div class="side-user">
+      <div class="avatar">ต</div>
+      <div>
+        <p class="name">ติน</p>
+        <p class="goal">ม.5 · เป้าหมาย A-Level</p>
+      </div>
+      <button class="side-gear" aria-label="ตั้งค่า" onclick="sendPrompt && sendPrompt('ตั้งค่าบัญชี')">⚙</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="bg-deco" aria-hidden="true">
+      <span class="ring ring--a"></span>
+      <span class="ring ring--b"></span>
+      <span class="ring ring--c"></span>
+    </div>
+
+    <div class="main-inner">
+
+      <div class="main-head">
+        <div>
+          <h1>สวัสดี ติน 👋</h1>
+          <p>สรุปสถานะการเรียนของวันนี้</p>
+        </div>
+        <button class="top-gear" aria-label="ตั้งค่า" onclick="sendPrompt && sendPrompt('ตั้งค่าบัญชี')">⚙</button>
+      </div>
+
+      <!-- TODAY -->
+      <div class="today-hero">
+        <div class="today-copy">
+          <span class="eyebrow-chip">แนะนำสำหรับวันนี้</span>
+          <h2>ทบทวน Chain Rule</h2>
+          <p>เพราะช่วงนี้คุณพลาดเรื่อง <b>forgot_inner_derivative</b> บ่อยที่สุดในทุกบทที่ทำ</p>
+        </div>
+        <button class="today-cta" onclick="sendPrompt && sendPrompt('เริ่มทบทวน Chain Rule')">เริ่มทบทวนตอนนี้ →</button>
+      </div>
+
+      <!-- MAIN GRID -->
+      <div class="dash-grid">
+
+        <!-- LEFT: overall progress -->
+        <div class="panel">
+          <div class="panel-head">
+            <h3>ความคืบหน้ารวม</h3>
+            <span class="pill">ค้างทบทวน 3 บท</span>
+          </div>
+
+          <div class="progress-top">
+            <div class="gauge">
+              <svg width="116" height="116" viewBox="0 0 116 116">
+                <circle cx="58" cy="58" r="48" fill="none" stroke="#EDEAE0" stroke-width="12"/>
+                <circle cx="58" cy="58" r="48" fill="none" stroke="#2F8F72" stroke-width="12"
+                  stroke-linecap="round"
+                  stroke-dasharray="301.6"
+                  stroke-dashoffset="126.6"/>
+              </svg>
+              <div class="gauge-label">
+                <div class="pct num">58<span>%</span></div>
+                <div class="cap">คืบหน้ารวม</div>
+              </div>
+            </div>
+            <div class="progress-note">
+              ทบทวนไปแล้ว <b>58%</b> ของทุกบทที่เรียนมา
+              จุดที่ควรกลับไปซ่อมมากที่สุดตอนนี้คือ <b>Chain Rule</b>
+            </div>
+          </div>
+
+          <div class="topic-bars">
+            <div class="topic-row">
+              <div class="topic-name">เซต</div>
+              <div class="bar"><i style="width:80%;background:var(--mastered);"></i></div>
+              <div class="topic-pct num">80%</div>
+            </div>
+            <div class="topic-row">
+              <div class="topic-name">ฟังก์ชัน</div>
+              <div class="bar"><i style="width:68%;background:var(--review);"></i></div>
+              <div class="topic-pct num">68%</div>
+            </div>
+            <div class="topic-row">
+              <div class="topic-name">อนุพันธ์</div>
+              <div class="bar"><i style="width:55%;background:var(--review);"></i></div>
+              <div class="topic-pct num">55%</div>
+            </div>
+            <div class="topic-row">
+              <div class="topic-name">Chain Rule <span class="badge">อ่อนที่สุด</span></div>
+              <div class="bar"><i style="width:42%;background:var(--weak);"></i></div>
+              <div class="topic-pct num">42%</div>
+            </div>
+          </div>
+
+          <div class="related-note">
+            ปัญหา “ลืม inner derivative” เกี่ยวข้องกับ:
+            <span class="chip">เซต</span><span class="chip">ฟังก์ชัน</span><span class="chip">อนุพันธ์</span>
+          </div>
+        </div>
+
+        <!-- RIGHT column -->
+        <div class="dash-side">
+
+          <div class="panel">
+            <h3 style="margin-bottom:16px;">ล่าสุด</h3>
+            <div class="recent-stat">
+              <div class="recent-score num">4<span>/10</span></div>
+            </div>
+            <div class="recent-label">ข้อ Chain Rule ที่ทำถูก</div>
+            <div class="recent-row"><span class="tag weak-tag">พลาดบ่อย</span> forgot_inner_derivative</div>
+            <div class="recent-suggest">➜ ระบบแนะนำ: กลับไปทบทวน Power Rule ก่อน แล้วค่อยกลับมาที่ Chain Rule</div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head" style="margin-bottom:6px;">
+              <h3>To-do วันนี้</h3>
+              <span class="todo-count" id="todoCount">0/3 เสร็จแล้ว</span>
+            </div>
+            <label class="todo-row"><input type="checkbox" onchange="updateTodo()"><span>ทบทวน Power Rule 10 ข้อ</span></label>
+            <label class="todo-row"><input type="checkbox" onchange="updateTodo()"><span>อ่านสรุป Chain Rule</span></label>
+            <label class="todo-row"><input type="checkbox" onchange="updateTodo()"><span>ทำแบบฝึกหัดเซต 5 ข้อ</span></label>
+            <button class="todo-link" onclick="sendPrompt && sendPrompt('ไปหน้า To Do List')">ดูทั้งหมดใน To Do List →</button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+</body>
+</html>

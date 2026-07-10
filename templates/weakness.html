@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>วิเคราะห์จุดอ่อน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F5F3EC;
+    --panel: #FFFFFF;
+    --ink: #1B2430;
+    --ink-soft: #5B6472;
+    --line: #E6E1D3;
+    --mastered: #2F8F72;
+    --mastered-bg: #E7F3EE;
+    --review: #D99B2B;
+    --review-bg: #FBF0DC;
+    --weak: #C1543F;
+    --weak-bg: #F8E7E2;
+    --accent-ink: #16324F;
+    --accent-ink-soft: #22456B;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{ margin:0; height:100%; }
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'IBM Plex Sans Thai', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .num{ font-family:'JetBrains Mono', monospace; }
+  button{ font-family:inherit; }
+
+  .app{ display:flex; min-height:100vh; }
+
+  /* ---------- Sidebar (shared shell) ---------- */
+  .sidebar{
+    width:264px; flex:none;
+    background:var(--accent-ink); color:#fff;
+    display:flex; flex-direction:column;
+    padding:26px 18px;
+    position:sticky; top:0; height:100vh;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; font-size:15px; font-weight:700; padding:6px 10px 30px; }
+  .brand .logo-dot{ width:9px; height:9px; border-radius:50%; background:#F6D080; flex:none; }
+  .side-nav{ display:flex; flex-direction:column; gap:4px; flex:1; }
+  .side-link{
+    display:flex; align-items:center; gap:12px;
+    padding:12px 14px; border-radius:11px;
+    color:rgba(255,255,255,.68); font-size:13.5px; font-weight:600;
+    cursor:pointer; border:none; background:none; text-align:left; width:100%;
+    text-decoration:none;
+    transition:background .15s ease, color .15s ease;
+  }
+  .side-link:hover{ background:rgba(255,255,255,.08); color:#fff; }
+  .side-link.active{ background:rgba(255,255,255,.15); color:#fff; }
+  .side-link .dot-ico{ width:6px; height:6px; border-radius:50%; background:currentColor; opacity:.7; flex:none; }
+  .side-user{ display:flex; align-items:center; gap:11px; padding:16px 10px 4px; margin-top:10px; border-top:1px solid rgba(255,255,255,.14); }
+  .side-user .avatar{ width:38px; height:38px; border-radius:50%; background:#F6D080; color:var(--accent-ink); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:15px; flex:none; }
+  .side-user .name{ font-weight:600; font-size:13px; color:#fff; margin:0; }
+  .side-user .goal{ font-size:11.5px; color:rgba(255,255,255,.6); margin:1px 0 0; }
+  .side-gear{ margin-left:auto; width:30px; height:30px; border-radius:50%; border:1px solid rgba(255,255,255,.2); background:none; color:rgba(255,255,255,.75); cursor:pointer; font-size:14px; flex:none; }
+  .side-gear:hover{ background:rgba(255,255,255,.1); color:#fff; }
+
+  /* ---------- Main ---------- */
+  .main{ flex:1; min-width:0; position:relative; }
+  .bg-deco{
+    position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden;
+    background-image:radial-gradient(circle, rgba(27,36,48,.09) 1px, transparent 1.6px);
+    background-size:26px 26px; background-position:-3px -3px;
+  }
+  .bg-deco .ring{ position:absolute; border-radius:50%; border:1.5px solid rgba(27,36,48,.07); }
+  .bg-deco .ring--a{ width:460px; height:460px; top:-160px; right:-140px; }
+  .bg-deco .ring--b{ width:600px; height:600px; bottom:-220px; left:20%; border-color:rgba(47,143,114,.10); }
+  .bg-deco .ring--c{ width:230px; height:230px; top:44%; left:78%; border-color:rgba(217,155,43,.12); }
+
+  .main-inner{ position:relative; z-index:1; max-width:1220px; padding:36px 44px 90px; }
+
+  .main-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; gap:16px; flex-wrap:wrap; }
+  .main-head h1{ font-size:22px; margin:0 0 3px; letter-spacing:-.01em; }
+  .main-head p{ font-size:12.5px; margin:0; color:var(--ink-soft); }
+  .top-gear{ width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--panel); font-size:16px; cursor:pointer; color:var(--ink-soft); display:flex; align-items:center; justify-content:center; transition:background .15s ease; flex:none; }
+  .top-gear:hover{ background:var(--mastered-bg); color:var(--mastered); }
+
+  .section{ margin-bottom:22px; }
+
+  .panel{ background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:26px; }
+  .panel h3{ font-size:15px; margin:0 0 18px; }
+
+  /* ---------- Stat row ---------- */
+  .stat-row{ display:flex; gap:16px; flex-wrap:wrap; }
+  .stat-chip{
+    flex:1; min-width:220px;
+    background:var(--panel); border:1px solid var(--line); border-radius:16px;
+    padding:18px 20px; display:flex; align-items:center; gap:16px;
+  }
+  .stat-chip .stat-num{ font-size:30px; font-weight:700; flex:none; }
+  .stat-chip .stat-num span{ font-size:15px; font-weight:600; }
+  .stat-chip .stat-copy b{ display:block; font-size:12.5px; margin-bottom:2px; }
+  .stat-chip .stat-copy span{ font-size:11px; color:var(--ink-soft); }
+  .stat-chip.low .stat-num{ color:var(--weak); }
+  .stat-chip.good .stat-num{ color:var(--mastered); }
+
+  /* ---------- Today hero ---------- */
+  .today-hero{
+    display:flex; align-items:center; justify-content:space-between; gap:26px;
+    background:linear-gradient(135deg, var(--accent-ink), var(--accent-ink-soft));
+    border-radius:20px; padding:30px 34px; color:#fff; flex-wrap:wrap;
+  }
+  .today-copy{ min-width:0; }
+  .eyebrow-chip{
+    display:inline-block; font-size:11.5px; font-weight:600; letter-spacing:.04em;
+    background:rgba(255,255,255,.14); padding:5px 12px; border-radius:999px; margin-bottom:11px;
+  }
+  .today-copy h2{ font-size:25px; margin:0 0 9px; letter-spacing:-.01em; }
+  .today-copy p{ font-size:14px; margin:0; opacity:.85; line-height:1.65; max-width:520px; overflow-wrap:break-word; }
+  .today-copy p.sub{ opacity:.68; font-size:12.5px; margin-top:8px; }
+  .today-copy b{ color:#F6D080; font-weight:600; }
+  .today-cta{
+    flex:none; background:#fff; color:var(--accent-ink); border:none; border-radius:12px;
+    padding:15px 26px; font-size:14.5px; font-weight:700; cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .today-cta:hover{ transform:translateY(-1px); box-shadow:0 8px 18px rgba(0,0,0,.2); }
+
+  /* ---------- Concept overview ---------- */
+  .concept-row{ display:grid; grid-template-columns:150px 1fr 52px 110px; align-items:center; gap:14px; padding:10px 0; border-bottom:1px solid var(--line); }
+  .concept-row:last-child{ border-bottom:none; padding-bottom:0; }
+  .concept-name{ font-size:13.5px; font-weight:600; }
+  .bar{ height:9px; border-radius:5px; background:var(--line); overflow:hidden; }
+  .bar i{ display:block; height:100%; border-radius:5px; }
+  .concept-pct{ font-size:12.5px; font-weight:700; text-align:right; }
+  .status-tag{ font-size:11px; font-weight:700; padding:5px 10px; border-radius:999px; text-align:center; white-space:nowrap; }
+  .status-tag.urgent{ background:var(--weak-bg); color:var(--weak); }
+  .status-tag.ready{ background:var(--mastered-bg); color:var(--mastered); }
+
+  /* ---------- Mistake patterns ---------- */
+  .mistake-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+  .mistake-card{ background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:18px 20px; }
+  .mistake-card h4{ font-size:13.5px; margin:0 0 12px; }
+  .mistake-code-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+  .mistake-code{ font-size:12.5px; background:var(--weak-bg); color:var(--weak); padding:4px 9px; border-radius:8px; }
+  .mistake-count{ font-size:11.5px; font-weight:700; color:var(--ink-soft); white-space:nowrap; }
+  .mistake-desc{ font-size:12.5px; color:var(--ink-soft); line-height:1.6; }
+
+  /* ---------- Development timeline ---------- */
+  .dev-wrap{ position:relative; padding:8px 6px 4px; }
+  .dev-line{ position:absolute; top:39px; left:8%; right:8%; height:2px; background:var(--line); z-index:0; }
+  .dev-items{ position:relative; z-index:1; display:flex; justify-content:space-between; gap:10px; }
+  .dev-item{ display:flex; flex-direction:column; align-items:center; gap:8px; flex:1; text-align:center; }
+  .dev-node{
+    width:36px; height:36px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:13px; font-weight:700; color:#fff;
+    border:3px solid var(--panel);
+  }
+  .dev-node.st-current{ background:var(--weak); }
+  .dev-node.st-next{ background:var(--review); }
+  .dev-node.st-done{ background:var(--mastered); }
+  .dev-item b{ font-size:13px; }
+  .dev-item .dev-pct{ font-size:11.5px; color:var(--ink-soft); }
+  .dev-stage{ font-size:10.5px; font-weight:700; padding:3px 10px; border-radius:999px; margin-top:2px; }
+  .dev-stage.st-current{ background:var(--weak-bg); color:var(--weak); }
+  .dev-stage.st-next{ background:var(--review-bg); color:var(--review); }
+  .dev-stage.st-done{ background:var(--mastered-bg); color:var(--mastered); }
+
+  @media (max-width:860px){
+    .app{ flex-direction:column; }
+    .sidebar{ width:100%; height:auto; position:relative; flex-direction:row; align-items:center; padding:14px 16px; gap:14px; }
+    .brand{ padding:0; }
+    .side-nav{ flex-direction:row; flex:none; overflow-x:auto; gap:6px; }
+    .side-link{ white-space:nowrap; padding:9px 13px; }
+    .side-user{ display:none; }
+    .main-inner{ padding:26px 20px 70px; }
+    .today-hero{ flex-direction:column; align-items:flex-start; }
+    .today-cta{ width:100%; text-align:center; }
+    .concept-row{ grid-template-columns:100px 1fr 40px; }
+    .concept-row .status-tag{ display:none; }
+    .mistake-grid{ grid-template-columns:1fr; }
+    .dev-items{ flex-direction:column; align-items:stretch; }
+    .dev-line{ display:none; }
+    .dev-item{ flex-direction:row; text-align:left; justify-content:flex-start; padding:8px 0; border-bottom:1px solid var(--line); }
+    .dev-item:last-child{ border-bottom:none; }
+  }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand"><span class="logo-dot"></span> MathMentor AI</div>
+    <nav class="side-nav">
+      <a class="side-link" href="/dashboard"><span class="dot-ico"></span> Dashboard</a>
+      <a class="side-link" href="/review"><span class="dot-ico"></span> สรุปเนื้อหา</a>
+      <a class="side-link" href="/past-exams"><span class="dot-ico"></span> คลังข้อสอบ</a>
+      <a class="side-link active" href="/weakness"><span class="dot-ico"></span> วิเคราะห์จุดอ่อน</a>
+      <a class="side-link" href="/todo"><span class="dot-ico"></span> To Do list</a>
+    </nav>
+    <div class="side-user">
+      <div class="avatar" id="userAvatar">?</div>
+      <div>
+        <p class="name" id="userName">…</p>
+        <p class="goal" id="userGoal">…</p>
+      </div>
+      <button class="side-gear" aria-label="ตั้งค่า" onclick="location.href='/dashboard?settings=1'">⚙</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="bg-deco" aria-hidden="true">
+      <span class="ring ring--a"></span><span class="ring ring--b"></span><span class="ring ring--c"></span>
+    </div>
+
+    <div class="main-inner">
+
+      <div class="main-head">
+        <div>
+          <h1>วิเคราะห์จุดอ่อน</h1>
+          <p>สรุปความเข้าใจรายหัวข้อและรูปแบบข้อผิดพลาดที่พบบ่อย จากข้อมูลการฝึกทำโจทย์ทั้งหมดของคุณ</p>
+        </div>
+        <!-- ปุ่มตั้งค่าอยู่ที่ sidebar ที่เดียว (เดิมซ้ำ 2 จุด) -->
+      </div>
+
+      <!-- STAT ROW -->
+      <div class="section stat-row">
+        <div class="stat-chip low" id="masteryChip">
+          <div class="stat-num num"><span id="statMastery">0</span><span>%</span></div>
+          <div class="stat-copy"><b>Mastery รวม</b><span>ยิ่งสูงยิ่งดี — เฉลี่ยทุกหัวข้อที่วัด</span></div>
+        </div>
+        <div class="stat-chip good">
+          <div class="stat-num num"><span id="statAccuracy">0</span><span>%</span></div>
+          <div class="stat-copy"><b>ความแม่นยำ</b><span>สัดส่วนข้อที่ตอบถูกในช่วงนี้</span></div>
+        </div>
+      </div>
+
+      <!-- TODAY -->
+      <div class="section">
+        <div class="today-hero">
+          <div class="today-copy">
+            <span class="eyebrow-chip">วันนี้ควรทำอะไร</span>
+            <h2 id="heroTitle">เริ่มฝึกแก้จุดอ่อน</h2>
+            <p id="heroDesc">ระบบจะวิเคราะห์จุดอ่อนของคุณจากประวัติการทำโจทย์</p>
+            <p class="sub">ระบบจะเริ่มจากโจทย์ระดับง่าย แล้วค่อยเพิ่มระดับเมื่อทำถูกต่อเนื่อง</p>
+          </div>
+          <button class="today-cta" onclick="location.href='/practice'">เริ่มซ่อมจุดอ่อน →</button>
+        </div>
+      </div>
+
+      <!-- CONCEPT OVERVIEW -->
+      <div class="section panel">
+        <h3>ภาพรวมรายหัวข้อ</h3>
+        <div id="conceptRows">
+          <p style="font-size:13px; color:var(--ink-soft);">กำลังโหลด…</p>
+        </div>
+      </div>
+
+      <!-- MISTAKE PATTERNS -->
+      <div class="section panel">
+        <h3>หัวข้อที่พลาดบ่อยในช่วงนี้</h3>
+        <div class="mistake-grid" id="mistakeGrid">
+          <p style="font-size:13px; color:var(--ink-soft);">กำลังโหลด…</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="/static/js/api.js"></script>
+<script>
+  if (!MM.requireLogin()) throw new Error('not logged in');
+
+  (function(){
+    var u = MM.user() || {};
+    var name = u.username || 'ผู้ใช้';
+    document.getElementById('userName').textContent = name;
+    document.getElementById('userAvatar').textContent = name.charAt(0).toUpperCase();
+    var bits = [];
+    if (u.gradeLevel) bits.push(u.gradeLevel);
+    if (u.targetExam) bits.push('เป้าหมาย ' + u.targetExam);
+    document.getElementById('userGoal').textContent = bits.join(' · ') || '-';
+  })();
+
+  function statusTag(val){
+    if (val < 0.4) return '<div class="status-tag urgent">ต้องซ่อมด่วน</div>';
+    if (val < 0.7) return '<div class="status-tag urgent">ต้องซ่อม</div>';
+    return '<div class="status-tag ready">พร้อมใช้</div>';
+  }
+
+  async function load(){
+    var dash = await MM.api('/api/dashboard');
+    var ana = await MM.api('/api/analytics?granularity=week');
+
+    // mastery รวม + รายหัวข้อ
+    var mastery = (dash.ok && dash.data && dash.data.mastery) || {};
+    var entries = Object.keys(mastery).map(function(c){ return {cid:c, val:mastery[c]}; }).sort(function(a,b){ return a.val-b.val; });
+
+    if (entries.length) {
+      var avg = entries.reduce(function(s,e){ return s+e.val; }, 0) / entries.length;
+      document.getElementById('statMastery').textContent = Math.round(avg * 100);
+
+      var weakest = entries[0];
+      document.getElementById('heroTitle').textContent = 'ซ่อม ' + MM.conceptName(weakest.cid);
+      document.getElementById('heroDesc').innerHTML =
+        'ตอนนี้ mastery ของ <b>' + MM.conceptName(weakest.cid) + '</b> อยู่ที่ ' + Math.round(weakest.val*100) + '% ต่ำที่สุดของคุณ';
+
+      var rows = document.getElementById('conceptRows');
+      rows.innerHTML = '';
+      entries.forEach(function(e){
+        var pct = Math.round(e.val * 100);
+        var color = e.val >= 0.7 ? 'var(--mastered)' : (e.val >= 0.4 ? 'var(--review)' : 'var(--weak)');
+        var div = document.createElement('div');
+        div.className = 'concept-row';
+        div.innerHTML =
+          '<div class="concept-name">' + MM.conceptName(e.cid) + '</div>' +
+          '<div class="bar"><i style="width:' + pct + '%;background:' + color + ';"></i></div>' +
+          '<div class="concept-pct num">' + pct + '%</div>' + statusTag(e.val);
+        rows.appendChild(div);
+      });
+    } else {
+      document.getElementById('conceptRows').innerHTML =
+        '<p style="font-size:13px; color:var(--ink-soft);">ยังไม่มีข้อมูล — เริ่มทำโจทย์ก่อนเพื่อให้ระบบวัด mastery</p>';
+    }
+
+    // accuracy + frequent errors
+    if (ana.ok && ana.data) {
+      var t = ana.data.totals || {};
+      document.getElementById('statAccuracy').textContent = t.accuracyRate != null ? Math.round(t.accuracyRate * 100) : 0;
+
+      var grid = document.getElementById('mistakeGrid');
+      var errs = ana.data.frequentErrors || [];
+      grid.innerHTML = '';
+      if (!errs.length) {
+        grid.innerHTML = '<p style="font-size:13px; color:var(--ink-soft);">ยังไม่พบรูปแบบที่พลาดซ้ำในช่วงนี้</p>';
+      }
+      errs.forEach(function(e){
+        var card = document.createElement('div');
+        card.className = 'mistake-card';
+        card.innerHTML =
+          '<h4>' + MM.conceptName(e.conceptId) + '</h4>' +
+          '<div class="mistake-code-row">' +
+            '<span class="mistake-code num">' + e.conceptId + '</span>' +
+            '<span class="mistake-count">× ' + e.wrongAttempts + ' ครั้ง</span>' +
+          '</div>' +
+          '<div class="mistake-desc">ตอบผิด ' + Math.round(e.wrongRate * 100) + '% จากที่ทำ ' + e.totalAttempts + ' ข้อในหัวข้อนี้</div>';
+        grid.appendChild(card);
+      });
+    }
+  }
+
+  load();
+</script>
+</body>
+</html>

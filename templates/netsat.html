@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Netsat — คลังข้อสอบ</title>
+<link rel="stylesheet" href="/static/css/netsat.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand"><span class="logo-dot"></span> MathMentor AI</div>
+    <nav class="side-nav">
+      <a class="side-link" href="/dashboard"><span class="dot-ico"></span> Dashboard</a>
+      <a class="side-link" href="/review"><span class="dot-ico"></span> สรุปเนื้อหา</a>
+      <a class="side-link active" href="/past-exams"><span class="dot-ico"></span> คลังข้อสอบ</a>
+      <a class="side-link" href="/weakness"><span class="dot-ico"></span> วิเคราะห์จุดอ่อน</a>
+      <a class="side-link" href="/todo"><span class="dot-ico"></span> To Do list</a>
+    </nav>
+    <div class="side-user">
+      <div class="avatar">ต</div>
+      <div>
+        <p class="name">ติน</p>
+        <p class="goal">ม.5 · เป้าหมาย A-Level</p>
+      </div>
+      <button class="side-gear" aria-label="ตั้งค่า" onclick="location.href='/dashboard?settings=1'">⚙</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="bg-deco" aria-hidden="true">
+      <span class="ring ring--a"></span><span class="ring ring--b"></span><span class="ring ring--c"></span>
+    </div>
+
+    <div class="main-inner">
+
+      <div class="main-head">
+        <div>
+          <a class="back-link" href="/past-exams">‹ ย้อนกลับ</a>
+          <h1>Netsat</h1>
+          <p>เลือกรอบข้อสอบและตัวกรองเพื่อสร้างชุดโจทย์จากข้อสอบ Netsat ย้อนหลัง</p>
+        </div>
+        <!-- ปุ่มตั้งค่าอยู่ที่ sidebar ที่เดียว (เดิมซ้ำ 2 จุด) -->
+      </div>
+
+      <!-- EXAM ROUND -->
+      <div class="section panel">
+        <h3>รอบข้อสอบ</h3>
+        <div class="filter-grid single">
+          <div class="filter-card">
+            <div class="filter-label">เลือกรอบที่ต้องการดึงโจทย์</div>
+            <button class="filter-trigger" id="triggerRound" onclick="toggleDropdown('Round')">
+              <span id="summaryRound">2568 ครั้งที่ 1</span><span class="chev">›</span>
+            </button>
+            <div class="filter-dropdown" id="dropdownRound" hidden>
+              <input class="filter-search" type="text" placeholder="ค้นหารอบสอบ…" oninput="filterOptions('dropdownRound', this.value)">
+              <div class="filter-options" id="optionsRound">
+                <label class="filter-option"><input type="checkbox" checked onchange="updateMultiSummary('Round')"><span>2568 ครั้งที่ 1</span></label>
+                <label class="filter-option"><input type="checkbox" onchange="updateMultiSummary('Round')"><span>2568 ครั้งที่ 2</span></label>
+                <label class="filter-option"><input type="checkbox" onchange="updateMultiSummary('Round')"><span>2567 ครั้งที่ 1</span></label>
+                <label class="filter-option"><input type="checkbox" onchange="updateMultiSummary('Round')"><span>2567 ครั้งที่ 2</span></label>
+                <label class="filter-option"><input type="checkbox" onchange="updateMultiSummary('Round')"><span>2566 ครั้งที่ 1</span></label>
+                <label class="filter-option"><input type="checkbox" onchange="updateMultiSummary('Round')"><span>2566 ครั้งที่ 2</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHOOSE PROBLEM SET -->
+      <div class="section panel">
+        <h3 style="margin-bottom:18px;">เลือกชุดโจทย์</h3>
+
+        <div class="filter-grid">
+
+          <!-- บทที่อยากทำ (multi-select) -->
+          <div class="filter-card">
+            <div class="filter-label">บทที่อยากทำ</div>
+            <button class="filter-trigger" id="triggerChapter" onclick="toggleDropdown('Chapter')">
+              <span id="summaryChapter">ทั้งหมด</span><span class="chev">›</span>
+            </button>
+            <div class="filter-dropdown" id="dropdownChapter" hidden>
+              <input class="filter-search" type="text" placeholder="ค้นหาบท…" oninput="filterOptions('dropdownChapter', this.value)">
+              <div class="filter-options" id="optionsChapter">
+                <label class="filter-option"><input type="checkbox" onchange="updateMultiSummary('Chapter')"><span>เซต</span></label>
+                <label class="filter-option"><input type="checkbox" onchange="updateMultiSummary('Chapter')"><span>สับเซต</span></label>
+                <label class="filter-option"><input type="checkbox" onchange="updateMultiSummary('Chapter')"><span>ฟังก์ชัน</span></label>
+                <label class="filter-option"><input type="checkbox" onchange="updateMultiSummary('Chapter')"><span>อนุพันธ์</span></label>
+                <label class="filter-option"><input type="checkbox" onchange="updateMultiSummary('Chapter')"><span>Power Rule</span></label>
+                <label class="filter-option"><input type="checkbox" onchange="updateMultiSummary('Chapter')"><span>Chain Rule</span></label>
+                <label class="filter-option"><input type="checkbox" onchange="updateMultiSummary('Chapter')"><span>Venn Counting</span></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- จำนวนข้อ (single-select) -->
+          <div class="filter-card">
+            <div class="filter-label">จำนวนข้อ</div>
+            <button class="filter-trigger" id="triggerCount" onclick="toggleDropdown('Count')">
+              <span id="summaryCount">5 ข้อ</span><span class="chev">›</span>
+            </button>
+            <div class="filter-dropdown" id="dropdownCount" hidden>
+              <div class="filter-options" id="optionsCount">
+                <label class="filter-option"><input type="radio" name="countRadio" value="5 ข้อ" checked onchange="updateSingleSummary('Count', this.value)"><span>5 ข้อ</span></label>
+                <label class="filter-option"><input type="radio" name="countRadio" value="10 ข้อ" onchange="updateSingleSummary('Count', this.value)"><span>10 ข้อ</span></label>
+                <label class="filter-option"><input type="radio" name="countRadio" value="15 ข้อ" onchange="updateSingleSummary('Count', this.value)"><span>15 ข้อ</span></label>
+                <label class="filter-option"><input type="radio" name="countRadio" value="20 ข้อ" onchange="updateSingleSummary('Count', this.value)"><span>20 ข้อ</span></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- ระดับข้อสอบ (multi-select) -->
+          <div class="filter-card">
+            <div class="filter-label">ระดับข้อสอบ</div>
+            <button class="filter-trigger" id="triggerLevel" onclick="toggleDropdown('Level')">
+              <span id="summaryLevel">ทั้งหมด</span><span class="chev">›</span>
+            </button>
+            <div class="filter-dropdown" id="dropdownLevel" hidden>
+              <div class="filter-options" id="optionsLevel">
+                <label class="filter-option"><input type="checkbox" onchange="updateMultiSummary('Level')"><span>ง่าย</span></label>
+                <label class="filter-option"><input type="checkbox" onchange="updateMultiSummary('Level')"><span>กลาง</span></label>
+                <label class="filter-option"><input type="checkbox" onchange="updateMultiSummary('Level')"><span>ยาก</span></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- สถานะ (multi-select) -->
+          <div class="filter-card">
+            <div class="filter-label">สถานะ</div>
+            <button class="filter-trigger" id="triggerStatus" onclick="toggleDropdown('Status')">
+              <span id="summaryStatus">ทั้งหมด</span><span class="chev">›</span>
+            </button>
+            <div class="filter-dropdown" id="dropdownStatus" hidden>
+              <div class="filter-options" id="optionsStatus">
+                <label class="filter-option"><input type="checkbox" onchange="updateMultiSummary('Status')"><span>ยังไม่ทำ</span></label>
+                <label class="filter-option"><input type="checkbox" onchange="updateMultiSummary('Status')"><span>เคยทำผิด</span></label>
+                <label class="filter-option"><input type="checkbox" onchange="updateMultiSummary('Status')"><span>ผิดบ่อยที่สุด</span></label>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div style="height:20px;"></div>
+        <button class="search-cta" onclick="mmFilter()">ค้นหาข้อสอบ</button>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script>
+  var ALL_KEYS = ['Round','Chapter','Count','Level','Status'];
+
+  function toggleDropdown(key){
+    var dd = document.getElementById('dropdown' + key);
+    var trg = document.getElementById('trigger' + key);
+    var isOpen = !dd.hidden;
+    closeAllDropdowns();
+    if(!isOpen){
+      dd.hidden = false;
+      trg.classList.add('open');
+    }
+  }
+
+  function closeAllDropdowns(){
+    ALL_KEYS.forEach(function(k){
+      document.getElementById('dropdown'+k).hidden = true;
+      document.getElementById('trigger'+k).classList.remove('open');
+    });
+  }
+
+  document.addEventListener('click', function(e){
+    if(!e.target.closest('.filter-card')){ closeAllDropdowns(); }
+  });
+
+  function updateMultiSummary(key){
+    var opts = document.getElementById('options' + key);
+    var checked = Array.prototype.slice.call(opts.querySelectorAll('input:checked'));
+    var summary = document.getElementById('summary' + key);
+    if(checked.length === 0){
+      summary.textContent = 'ทั้งหมด';
+    } else if(checked.length <= 2){
+      summary.textContent = checked.map(function(c){ return c.parentElement.querySelector('span').textContent; }).join(', ');
+    } else {
+      summary.textContent = checked.length + ' รายการที่เลือก';
+    }
+  }
+
+  function updateSingleSummary(key, value){
+    document.getElementById('summary' + key).textContent = value;
+  }
+
+  function filterOptions(dropdownId, query){
+    var dd = document.getElementById(dropdownId);
+    var rows = dd.querySelectorAll('.filter-option');
+    var q = query.trim().toLowerCase();
+    rows.forEach(function(r){
+      var text = r.querySelector('span').textContent.toLowerCase();
+      r.style.display = text.indexOf(q) > -1 ? 'flex' : 'none';
+    });
+  }
+</script>
+
+<script>
+  // ตัวกรอง/ค้นหาบนหน้านี้ยังเป็น mock — คลังข้อสอบจริงยังไม่มี API ค้นหา
+  function mmFilter(){
+    alert('บันทึกตัวกรองแล้ว — โหมดฝึกจริงใช้ปุ่ม "เริ่มทบทวน" หรือหน้า ฝึกแก้จุดอ่อน (/practice) ซึ่งระบบเลือกโจทย์ให้อัตโนมัติ');
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คลังข้อสอบ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F5F3EC;
+    --panel: #FFFFFF;
+    --ink: #1B2430;
+    --ink-soft: #5B6472;
+    --line: #E6E1D3;
+    --mastered: #2F8F72;
+    --mastered-bg: #E7F3EE;
+    --review: #D99B2B;
+    --review-bg: #FBF0DC;
+    --weak: #C1543F;
+    --weak-bg: #F8E7E2;
+    --accent-ink: #16324F;
+    --accent-ink-soft: #22456B;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{ margin:0; height:100%; }
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'IBM Plex Sans Thai', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .num{ font-family:'JetBrains Mono', monospace; }
+  button{ font-family:inherit; }
+
+  .app{ display:flex; min-height:100vh; }
+
+  /* ---------- Sidebar (shared shell) ---------- */
+  .sidebar{
+    width:264px; flex:none;
+    background:var(--accent-ink); color:#fff;
+    display:flex; flex-direction:column;
+    padding:26px 18px;
+    position:sticky; top:0; height:100vh;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; font-size:15px; font-weight:700; padding:6px 10px 30px; }
+  .brand .logo-dot{ width:9px; height:9px; border-radius:50%; background:#F6D080; flex:none; }
+  .side-nav{ display:flex; flex-direction:column; gap:4px; flex:1; }
+  .side-link{
+    display:flex; align-items:center; gap:12px;
+    padding:12px 14px; border-radius:11px;
+    color:rgba(255,255,255,.68); font-size:13.5px; font-weight:600;
+    cursor:pointer; border:none; background:none; text-align:left; width:100%;
+    text-decoration:none;
+    transition:background .15s ease, color .15s ease;
+  }
+  .side-link:hover{ background:rgba(255,255,255,.08); color:#fff; }
+  .side-link.active{ background:rgba(255,255,255,.15); color:#fff; }
+  .side-link .dot-ico{ width:6px; height:6px; border-radius:50%; background:currentColor; opacity:.7; flex:none; }
+  .side-user{ display:flex; align-items:center; gap:11px; padding:16px 10px 4px; margin-top:10px; border-top:1px solid rgba(255,255,255,.14); }
+  .side-user .avatar{ width:38px; height:38px; border-radius:50%; background:#F6D080; color:var(--accent-ink); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:15px; flex:none; }
+  .side-user .name{ font-weight:600; font-size:13px; color:#fff; margin:0; }
+  .side-user .goal{ font-size:11.5px; color:rgba(255,255,255,.6); margin:1px 0 0; }
+  .side-gear{ margin-left:auto; width:30px; height:30px; border-radius:50%; border:1px solid rgba(255,255,255,.2); background:none; color:rgba(255,255,255,.75); cursor:pointer; font-size:14px; flex:none; }
+  .side-gear:hover{ background:rgba(255,255,255,.1); color:#fff; }
+
+  /* ---------- Main ---------- */
+  .main{ flex:1; min-width:0; position:relative; }
+  .bg-deco{
+    position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden;
+    background-image:radial-gradient(circle, rgba(27,36,48,.09) 1px, transparent 1.6px);
+    background-size:26px 26px; background-position:-3px -3px;
+  }
+  .bg-deco .ring{ position:absolute; border-radius:50%; border:1.5px solid rgba(27,36,48,.07); }
+  .bg-deco .ring--a{ width:460px; height:460px; top:-160px; right:-140px; }
+  .bg-deco .ring--b{ width:600px; height:600px; bottom:-220px; left:20%; border-color:rgba(47,143,114,.10); }
+  .bg-deco .ring--c{ width:230px; height:230px; top:44%; left:78%; border-color:rgba(217,155,43,.12); }
+
+  .main-inner{ position:relative; z-index:1; max-width:1220px; padding:36px 44px 90px; }
+
+  .main-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:22px; gap:16px; flex-wrap:wrap; }
+  .main-head h1{ font-size:22px; margin:0 0 3px; letter-spacing:-.01em; }
+  .main-head p{ font-size:12.5px; margin:0; color:var(--ink-soft); }
+  .top-gear{ width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--panel); font-size:16px; cursor:pointer; color:var(--ink-soft); display:flex; align-items:center; justify-content:center; transition:background .15s ease; flex:none; }
+  .top-gear:hover{ background:var(--mastered-bg); color:var(--mastered); }
+
+  .section{ margin-bottom:24px; }
+  .section-title{ font-size:12.5px; font-weight:700; color:var(--ink-soft); letter-spacing:.03em; margin-bottom:12px; }
+
+  .panel{ background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:26px; }
+  .panel h3{ font-size:15px; margin:0 0 4px; }
+
+  /* ---------- Source chips ---------- */
+  .chip-row{ display:flex; gap:10px; flex-wrap:wrap; }
+  .chip-row + .chip-row{ margin-top:10px; }
+  .src-chip{
+    font-size:13px; font-weight:600; padding:10px 20px; border-radius:999px;
+    border:1.5px solid var(--mastered); background:var(--panel); color:var(--mastered);
+    cursor:pointer; transition:all .15s ease;
+  }
+  .src-chip:hover{ background:var(--mastered-bg); }
+  .src-chip.active{ background:var(--mastered); color:#fff; }
+  .src-chip.wide{ font-size:12.5px; padding:9px 18px; }
+
+  /* ---------- Recall hero ---------- */
+  .recall-hero{
+    display:flex; align-items:center; justify-content:space-between; gap:26px;
+    background:linear-gradient(135deg, var(--accent-ink), var(--accent-ink-soft));
+    border-radius:20px; padding:28px 32px; color:#fff; flex-wrap:wrap;
+  }
+  .recall-copy{ min-width:0; }
+  .eyebrow-chip{
+    display:inline-block; font-size:11.5px; font-weight:600; letter-spacing:.04em;
+    background:rgba(255,255,255,.14); padding:5px 12px; border-radius:999px; margin-bottom:11px;
+  }
+  .recall-copy h2{ font-size:20px; margin:0 0 6px; letter-spacing:-.01em; font-weight:700; }
+  .recall-copy p.desc{ font-size:13.5px; margin:0 0 14px; opacity:.82; line-height:1.6; max-width:480px; overflow-wrap:break-word; }
+  .recall-list{ font-size:13px; opacity:.9; margin:0; padding-left:0; list-style:none; display:flex; flex-direction:column; gap:4px; }
+  .recall-list li{ display:flex; align-items:center; gap:8px; }
+  .recall-list li::before{ content:"–"; opacity:.6; }
+  .recall-cta{
+    flex:none; background:#fff; color:var(--accent-ink); border:none; border-radius:12px;
+    padding:14px 24px; font-size:14px; font-weight:700; cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .recall-cta:hover{ transform:translateY(-1px); box-shadow:0 8px 18px rgba(0,0,0,.2); }
+
+  /* ---------- Filter grid ---------- */
+  .filter-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+  .filter-card{ position:relative; }
+  .filter-label{ font-size:12.5px; font-weight:600; color:var(--ink-soft); margin-bottom:8px; }
+  .filter-trigger{
+    width:100%; display:flex; align-items:center; justify-content:space-between;
+    border:1px solid var(--line); background:var(--bg); border-radius:12px;
+    padding:13px 16px; font-size:13.5px; font-weight:600; color:var(--ink);
+    cursor:pointer; transition:border-color .15s ease;
+  }
+  .filter-trigger:hover{ border-color:var(--accent-ink); }
+  .filter-trigger .chev{ color:var(--ink-soft); font-size:15px; transition:transform .15s ease; }
+  .filter-trigger.open .chev{ transform:rotate(90deg); }
+
+  .filter-dropdown{
+    position:absolute; top:calc(100% + 6px); left:0; right:0; z-index:20;
+    background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    box-shadow:0 12px 28px rgba(27,36,48,.14);
+    padding:12px;
+  }
+  .filter-search{
+    width:100%; border:1px solid var(--line); border-radius:9px; padding:8px 11px;
+    font-family:inherit; font-size:12.5px; margin-bottom:8px; background:var(--bg); color:var(--ink);
+  }
+  .filter-search:focus{ outline:2px solid var(--accent-ink); outline-offset:1px; }
+  .filter-options{ max-height:190px; overflow-y:auto; display:flex; flex-direction:column; }
+  .filter-option{
+    display:flex; align-items:center; gap:9px; padding:8px 6px; border-radius:8px;
+    font-size:13px; cursor:pointer;
+  }
+  .filter-option:hover{ background:var(--bg); }
+  .filter-option input{ accent-color:var(--mastered); width:15px; height:15px; cursor:pointer; flex:none; }
+
+  /* ---------- Search CTA ---------- */
+  .search-cta{
+    width:100%; background:var(--accent-ink); color:#fff; border:none; border-radius:14px;
+    padding:17px; font-size:15px; font-weight:700; cursor:pointer; letter-spacing:.01em;
+    transition:background .15s ease;
+  }
+  .search-cta:hover{ background:var(--accent-ink-soft); }
+
+  @media (max-width:860px){
+    .app{ flex-direction:column; }
+    .sidebar{ width:100%; height:auto; position:relative; flex-direction:row; align-items:center; padding:14px 16px; gap:14px; }
+    .brand{ padding:0; }
+    .side-nav{ flex-direction:row; flex:none; overflow-x:auto; gap:6px; }
+    .side-link{ white-space:nowrap; padding:9px 13px; }
+    .side-user{ display:none; }
+    .main-inner{ padding:26px 20px 70px; }
+    .recall-hero{ flex-direction:column; align-items:flex-start; }
+    .recall-cta{ width:100%; text-align:center; }
+    .filter-grid{ grid-template-columns:1fr; }
+  }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand"><span class="logo-dot"></span> MathMentor AI</div>
+    <nav class="side-nav">
+      <a href="/dashboard" class="side-link"><span class="dot-ico"></span> Dashboard  </a>
+      <a href="/review" class="side-link"><span class="dot-ico"></span> สรุปเนื้อหา  </a>
+      <a href="/past-exams" class="side-link"><span class="dot-ico"></span> คลังข้อสอบ  </a>
+      <a href="/weakness" class="side-link"><span class="dot-ico"></span> วิเคราะห์จุดอ่อน  </a>
+      <a href="/todo" class="side-link"><span class="dot-ico"></span> To Do list  </a>
+    </nav>
+    <div class="side-user">
+      <div class="avatar">ต</div>
+      <div>
+        <p class="name">ติน</p>
+        <p class="goal">ม.5 · เป้าหมาย A-Level</p>
+      </div>
+      <button class="side-gear" aria-label="ตั้งค่า" onclick="location.href='/dashboard?settings=1'">⚙</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main" id="mainArea">
+    <div class="bg-deco" aria-hidden="true">
+      <span class="ring ring--a"></span><span class="ring ring--b"></span><span class="ring ring--c"></span>
+    </div>
+
+    <div class="main-inner">
+
+      <div class="main-head">
+        <div>
+          <h1>คลังข้อสอบ</h1>
+          <p>เลือกแหล่งข้อสอบและปรับตัวกรองเพื่อสร้างชุดโจทย์ที่ตรงกับสิ่งที่อยากฝึกวันนี้</p>
+        </div>
+        <!-- ปุ่มตั้งค่าอยู่ที่ sidebar ที่เดียว (เดิมซ้ำ 2 จุด) -->
+      </div>
+
+      <!-- SOURCE CHIPS -->
+      <div class="section">
+        <div class="section-title">ข้อสอบเก่า</div>
+        <div class="chip-row">
+          <a class="src-chip active" href="/netsat" style="text-decoration:none; display:inline-block;">Netsat</a>
+          <button class="src-chip" onclick="this.classList.toggle('active')">A-level</button>
+          <button class="src-chip" onclick="this.classList.toggle('active')">O-net</button>
+          <button class="src-chip" onclick="this.classList.toggle('active')">Pat 1</button>
+        </div>
+        <div class="chip-row">
+          <button class="src-chip wide" onclick="this.classList.toggle('active')">สมาคมคณิตศาสตร์แห่งประเทศไทย</button>
+          <button class="src-chip wide" onclick="this.classList.toggle('active')">สอวน. คณิตศาสตร์</button>
+        </div>
+      </div>
+
+      <!-- RECALL HERO -->
+      <div class="section">
+        <div class="recall-hero">
+          <div class="recall-copy">
+            <span class="eyebrow-chip">ทบทวนก่อนเริ่ม</span>
+            <h2>ครั้งก่อนคุณทำเรื่อง “เซต: Power Set” ติดขัด</h2>
+            <p class="desc">ระบบแนะนำให้ทบทวนก่อนเริ่มทำข้อสอบใหม่</p>
+            <ul class="recall-list">
+              <li>Power Set</li>
+              <li>สับเซต</li>
+              <li>การนับสมาชิกของเซต</li>
+            </ul>
+          </div>
+          <button class="recall-cta" onclick="location.href='/practice'">เริ่มทบทวน →</button>
+        </div>
+      </div>
+
+      <!-- CHOOSE PROBLEM SET -->
+      <div class="section panel">
+        <h3 style="margin-bottom:18px;">เลือกชุดโจทย์</h3>
+
+        <div class="filter-grid">
+
+          <!-- บทที่อยากทำ (multi-select) -->
+          <div class="filter-card">
+            <div class="filter-label">บทที่อยากทำ</div>
+            <button class="filter-trigger" id="triggerChapter" onclick="toggleDropdown('chapter')">
+              <span id="summaryChapter">ทั้งหมด</span><span class="chev">›</span>
+            </button>
+            <div class="filter-dropdown" id="dropdownChapter" hidden>
+              <input class="filter-search" type="text" placeholder="ค้นหาบท…" oninput="filterOptions('dropdownChapter', this.value)">
+              <div class="filter-options" id="optionsChapter">
+                <label class="filter-option"><input type="checkbox" onchange="updateMultiSummary('chapter')"><span>เซต</span></label>
+                <label class="filter-option"><input type="checkbox" onchange="updateMultiSummary('chapter')"><span>สับเซต</span></label>
+                <label class="filter-option"><input type="checkbox" onchange="updateMultiSummary('chapter')"><span>ฟังก์ชัน</span></label>
+                <label class="filter-option"><input type="checkbox" onchange="updateMultiSummary('chapter')"><span>อนุพันธ์</span></label>
+                <label class="filter-option"><input type="checkbox" onchange="updateMultiSummary('chapter')"><span>Power Rule</span></label>
+                <label class="filter-option"><input type="checkbox" onchange="updateMultiSummary('chapter')"><span>Chain Rule</span></label>
+                <label class="filter-option"><input type="checkbox" onchange="updateMultiSummary('chapter')"><span>Venn Counting</span></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- จำนวนข้อ (single-select) -->
+          <div class="filter-card">
+            <div class="filter-label">จำนวนข้อ</div>
+            <button class="filter-trigger" id="triggerCount" onclick="toggleDropdown('count')">
+              <span id="summaryCount">5 ข้อ</span><span class="chev">›</span>
+            </button>
+            <div class="filter-dropdown" id="dropdownCount" hidden>
+              <div class="filter-options" id="optionsCount">
+                <label class="filter-option"><input type="radio" name="countRadio" value="5 ข้อ" checked onchange="updateSingleSummary('count', this.value)"><span>5 ข้อ</span></label>
+                <label class="filter-option"><input type="radio" name="countRadio" value="10 ข้อ" onchange="updateSingleSummary('count', this.value)"><span>10 ข้อ</span></label>
+                <label class="filter-option"><input type="radio" name="countRadio" value="15 ข้อ" onchange="updateSingleSummary('count', this.value)"><span>15 ข้อ</span></label>
+                <label class="filter-option"><input type="radio" name="countRadio" value="20 ข้อ" onchange="updateSingleSummary('count', this.value)"><span>20 ข้อ</span></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- ระดับข้อสอบ (multi-select) -->
+          <div class="filter-card">
+            <div class="filter-label">ระดับข้อสอบ</div>
+            <button class="filter-trigger" id="triggerLevel" onclick="toggleDropdown('level')">
+              <span id="summaryLevel">ทั้งหมด</span><span class="chev">›</span>
+            </button>
+            <div class="filter-dropdown" id="dropdownLevel" hidden>
+              <div class="filter-options" id="optionsLevel">
+                <label class="filter-option"><input type="checkbox" onchange="updateMultiSummary('level')"><span>ง่าย</span></label>
+                <label class="filter-option"><input type="checkbox" onchange="updateMultiSummary('level')"><span>กลาง</span></label>
+                <label class="filter-option"><input type="checkbox" onchange="updateMultiSummary('level')"><span>ยาก</span></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- สถานะ (multi-select) -->
+          <div class="filter-card">
+            <div class="filter-label">สถานะ</div>
+            <button class="filter-trigger" id="triggerStatus" onclick="toggleDropdown('status')">
+              <span id="summaryStatus">ทั้งหมด</span><span class="chev">›</span>
+            </button>
+            <div class="filter-dropdown" id="dropdownStatus" hidden>
+              <div class="filter-options" id="optionsStatus">
+                <label class="filter-option"><input type="checkbox" onchange="updateMultiSummary('status')"><span>ยังไม่ทำ</span></label>
+                <label class="filter-option"><input type="checkbox" onchange="updateMultiSummary('status')"><span>เคยทำผิด</span></label>
+                <label class="filter-option"><input type="checkbox" onchange="updateMultiSummary('status')"><span>ผิดบ่อยที่สุด</span></label>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div style="height:20px;"></div>
+        <button class="search-cta" onclick="mmFilter()">ค้นหาข้อสอบ</button>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script>
+  var openId = null;
+
+  function toggleDropdown(key){
+    var dd = document.getElementById('dropdown' + capitalize(key));
+    var trg = document.getElementById('trigger' + capitalize(key));
+    var isOpen = !dd.hidden;
+    closeAllDropdowns();
+    if(!isOpen){
+      dd.hidden = false;
+      trg.classList.add('open');
+      openId = key;
+    }
+  }
+
+  function closeAllDropdowns(){
+    ['Chapter','Count','Level','Status'].forEach(function(k){
+      document.getElementById('dropdown'+k).hidden = true;
+      document.getElementById('trigger'+k).classList.remove('open');
+    });
+    openId = null;
+  }
+
+  document.addEventListener('click', function(e){
+    if(!e.target.closest('.filter-card')){ closeAllDropdowns(); }
+  });
+
+  function capitalize(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  function updateMultiSummary(key){
+    var opts = document.getElementById('options' + capitalize(key));
+    var checked = Array.prototype.slice.call(opts.querySelectorAll('input:checked'));
+    var summary = document.getElementById('summary' + capitalize(key));
+    if(checked.length === 0){
+      summary.textContent = 'ทั้งหมด';
+    } else if(checked.length <= 2){
+      summary.textContent = checked.map(function(c){ return c.parentElement.querySelector('span').textContent; }).join(', ');
+    } else {
+      summary.textContent = checked.length + ' รายการที่เลือก';
+    }
+  }
+
+  function updateSingleSummary(key, value){
+    document.getElementById('summary' + capitalize(key)).textContent = value;
+  }
+
+  function filterOptions(dropdownId, query){
+    var dd = document.getElementById(dropdownId);
+    var rows = dd.querySelectorAll('.filter-option');
+    var q = query.trim().toLowerCase();
+    rows.forEach(function(r){
+      var text = r.querySelector('span').textContent.toLowerCase();
+      r.style.display = text.indexOf(q) > -1 ? 'flex' : 'none';
+    });
+  }
+</script>
+
+<script>
+  // ตัวกรอง/ค้นหาบนหน้านี้ยังเป็น mock — คลังข้อสอบจริงยังไม่มี API ค้นหา
+  function mmFilter(){
+    alert('บันทึกตัวกรองแล้ว — โหมดฝึกจริงใช้ปุ่ม "เริ่มทบทวน" หรือหน้า ฝึกแก้จุดอ่อน (/practice) ซึ่งระบบเลือกโจทย์ให้อัตโนมัติ');
+  }
+</script>
+</body>
+</html>

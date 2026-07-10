@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A-Level Math Tutor - สรุปผลการทำข้อสอบ</title>
+<link rel="stylesheet" href="/static/css/results-summart.css">
+</head>
+<body>
+<div class="app">
+
+  <div class="sidebar">
+    <div class="brand"><span class="dot"></span> A-Level Math Tutor</div>
+      <a href="/dashboard" class="nav-item"><span class="dot"></span> Dashboard  </a>
+      <a href="/review" class="nav-item"><span class="dot"></span> สรุปเนื้อหา  </a>
+      <a href="/past-exams" class="nav-item active"><span class="dot"></span> คลังข้อสอบ  </a>
+      <a href="/weakness" class="nav-item"><span class="dot"></span> วิเคราะห์จุดอ่อน  </a>
+      <a href="/todo" class="nav-item"><span class="dot"></span> To Do list  </a>
+    <div class="sidebar-footer">
+      <div class="avatar">ต</div>
+      <div>
+        <div class="name">ติน</div>
+        <div class="sub">ม.5 · เป้าหมาย A-Level</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <h1>สรุปผลการทำข้อสอบ</h1>
+    <p class="subtitle">ชุดข้อสอบ: NETSAT 2568 ครั้งที่ 1 · ทำเมื่อ 6 กรกฎาคม 2569</p>
+
+    <div class="card">
+      <div class="score-hero">
+        <div class="score-circle" style="--pct:73;">
+          <div class="score-text"><span class="big">22/30</span><span class="small">73%</span></div>
+        </div>
+        <div class="score-msg">ทำได้ดีมาก! ยังพลาดเรื่อง inner derivative และการยูเนียนซ้อนกันอยู่บ้าง</div>
+      </div>
+
+      <div class="result-stat-grid">
+        <div class="result-stat correct"><div class="num">22</div><div class="label">ตอบถูก</div></div>
+        <div class="result-stat wrong"><div class="num">8</div><div class="label">ตอบผิด</div></div>
+        <div class="result-stat"><div class="num">18:32</div><div class="label">เวลาที่ใช้</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:700; margin-bottom:10px; font-size:14px;">สรุปผลตามหัวข้อ</div>
+      <div class="breakdown-row">
+        <span class="name">การดำเนินการของเซต</span>
+        <div class="bar"><div class="bar-fill" style="width:90%;"></div></div>
+        <span class="pct">90%</span>
+      </div>
+      <div class="breakdown-row">
+        <span class="name">แผนภาพเวนน์-ออยเลอร์</span>
+        <div class="bar"><div class="bar-fill" style="width:80%;"></div></div>
+        <span class="pct">80%</span>
+      </div>
+      <div class="breakdown-row">
+        <span class="name">ฟังก์ชัน</span>
+        <div class="bar"><div class="bar-fill" style="width:55%;"></div></div>
+        <span class="pct">55%</span>
+      </div>
+      <div class="breakdown-row">
+        <span class="name">ความสัมพันธ์</span>
+        <div class="bar"><div class="bar-fill" style="width:65%;"></div></div>
+        <span class="pct">65%</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:700; margin-bottom:10px; font-size:14px;">จุดอ่อนที่ควรทบทวน</div>
+      <div class="weak-item">
+        <span class="dot"></span>
+        <div class="txt"><strong>ฟังก์ชันประกอบ (composite function)</strong><span>ตอบผิด 4 จาก 6 ข้อ มักสลับลำดับการแทนค่าฟังก์ชัน</span></div>
+      </div>
+      <div class="weak-item">
+        <span class="dot"></span>
+        <div class="txt"><strong>การยูเนียนเซตที่ซ้อนกันหลายชั้น</strong><span>ใช้เวลาเฉลี่ยต่อข้อนานกว่ากลุ่ม 40%</span></div>
+      </div>
+      <div class="weak-item">
+        <span class="dot"></span>
+        <div class="txt"><strong>ความสัมพันธ์แบบ 1-1</strong><span>ตอบผิด 2 จาก 4 ข้อ สับสนกับฟังก์ชันทั่วไป</span></div>
+      </div>
+      <button class="btn-fix" style="margin-top:14px;">ซ่อมจุดอ่อนตอนนี้</button>
+    </div>
+
+    <div class="action-row">
+      <a href="/past-exams"><button class="btn-primary">ดูเฉลยทั้งหมด</button></a>
+      <a href="#"><button class="btn-secondary">กลับหน้าคลังข้อสอบ</button></a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

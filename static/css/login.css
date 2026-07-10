@@ -1,0 +1,270 @@
+:root{
+    --ink:#0b1f3a;
+    --deep:#0e3a8a;
+    --blue:#2563eb;
+    --blue-light:#60a5fa;
+    --paper:#f7f9fd;
+    --gold:#e8b84b;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Georgia','Times New Roman',serif;
+    background-image: url('../Login/Mathmenter\ Ai.png');
+    background-size: cover;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+  .stage{
+    width:100%;
+    max-width:1180px;
+    min-height:660px;
+    background:#fff;
+    border-radius:18px;
+    overflow:hidden;
+    display:grid;
+    grid-template-columns:1.15fr 1fr;
+    box-shadow:0 30px 80px -20px rgba(11,31,58,0.35);
+    position:relative;
+  }
+
+  /* LEFT: brand panel with geometric facets */
+  .brand{
+    position:relative;
+    background:linear-gradient(160deg,#081a36 0%, #0e3a8a 45%, #2563eb 100%);
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:56px 52px;
+    overflow:hidden;
+  }
+  .facets{
+    position:absolute;
+    inset:0;
+    opacity:0.55;
+    mix-blend-mode:screen;
+  }
+  .brand-top{
+    position:relative;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    letter-spacing:0.18em;
+    font-size:13px;
+    text-transform:uppercase;
+    color:rgba(255,255,255,0.75);
+  }
+  .brand-top span.dot{
+    width:6px;height:6px;border-radius:50%;background:var(--gold);
+  }
+
+  .brand-mid{
+    position:relative;
+    z-index:2;
+  }
+  .brand-mid .kicker{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:13px;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--blue-light);
+    margin-bottom:18px;
+  }
+  .brand-mid h1{
+    font-family:'Georgia',serif;
+    font-weight:400;
+    font-size:46px;
+    line-height:1.15;
+    max-width:420px;
+  }
+  .brand-mid h1 em{
+    font-style:normal;
+    color:var(--gold);
+  }
+  .brand-mid p{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    margin-top:20px;
+    max-width:380px;
+    font-size:15px;
+    line-height:1.7;
+    color:rgba(255,255,255,0.72);
+  }
+
+  .equation-strip{
+    position:relative;
+    z-index:2;
+    display:flex;
+    gap:28px;
+    font-family:'Georgia',serif;
+    font-style:italic;
+    font-size:22px;
+    color:rgba(255,255,255,0.35);
+    border-top:1px solid rgba(255,255,255,0.18);
+    padding-top:22px;
+  }
+
+  /* RIGHT: form panel */
+  .panel{
+    background:#fff;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:64px 64px;
+    position:relative;
+  }
+  .logo-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-weight:700;
+    font-size:22px;
+    letter-spacing:0.02em;
+    color:var(--ink);
+    margin-bottom:8px;
+  }
+  .logo-row .accent{ color:var(--blue); }
+  .logo-row .ai-badge{
+    border:1.5px solid var(--blue);
+    color:var(--blue);
+    border-radius:8px;
+    font-size:13px;
+    font-weight:800;
+    padding:2px 7px;
+    margin-left:2px;
+  }
+
+  .panel .eyebrow{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:12px;
+    letter-spacing:0.25em;
+    text-transform:uppercase;
+    color:#9aa7bd;
+    margin-bottom:6px;
+  }
+  .panel h2{
+    font-family:'Georgia',serif;
+    font-weight:400;
+    font-size:32px;
+    color:var(--ink);
+    margin-bottom:34px;
+  }
+
+  form{ display:flex; flex-direction:column; gap:18px; }
+
+  .field{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+  }
+  .field label{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:#5b6a85;
+  }
+  .field input{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:15px;
+    padding:13px 14px;
+    border:1.5px solid #e2e7f0;
+    border-radius:10px;
+    background:#f9fafc;
+    color:var(--ink);
+    outline:none;
+    transition:border-color .15s ease, background .15s ease, box-shadow .15s ease;
+  }
+  .field input::placeholder{ color:#aab3c4; }
+  .field input:focus{
+    border-color:var(--blue);
+    background:#fff;
+    box-shadow:0 0 0 4px rgba(37,99,235,0.12);
+  }
+
+  .row-between{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:13px;
+    color:#5b6a85;
+    margin-top:-4px;
+  }
+  .row-between label{ display:flex; align-items:center; gap:7px; cursor:pointer;}
+  .row-between a{ color:var(--blue); text-decoration:none; }
+  .row-between a:hover{ text-decoration:underline; }
+
+  .btn{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-weight:700;
+    font-size:15px;
+    letter-spacing:0.02em;
+    padding:14px;
+    border-radius:10px;
+    border:none;
+    cursor:pointer;
+    transition:transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+  }
+  .btn-primary{
+    margin-top:6px;
+    background:linear-gradient(135deg,var(--blue) 0%, var(--deep) 100%);
+    color:#fff;
+    box-shadow:0 14px 28px -10px rgba(37,99,235,0.55);
+  }
+  .btn-primary:hover{ transform:translateY(-1px); box-shadow:0 18px 32px -10px rgba(37,99,235,0.65); }
+
+  .btn-ghost{
+    display: flex;          /* หรือ display: block; */
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    height: 50px;
+
+    border: 1px solid #cfd8ff;
+    border-radius: 10px;
+
+    text-decoration: none;
+    color: #0d6efd;
+    font-weight: bold;
+
+    box-sizing: border-box;
+  }
+  .btn-ghost:hover{ background:#f3f6fd; border-color:var(--blue); }
+
+  .divider{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin:26px 0 18px;
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:12px;
+    color:#aab3c4;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+  }
+  .divider::before,.divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:#e6eaf2;
+  }
+
+  .footnote{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:12.5px;
+    color:#9aa7bd;
+    text-align:center;
+  }
+
+  @media (max-width:880px){
+    .stage{ grid-template-columns:1fr; }
+    .brand{ display:none; }
+    .panel{ padding:48px 32px; }
+  }

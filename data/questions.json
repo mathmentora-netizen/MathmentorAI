@@ -1,0 +1,200 @@
+[
+    {
+        "questionId": "func_comp_001",
+        "chapter": "function",
+        "status": "published",
+        "stem": "ถ้า f(x)=2x+1 และ g(x)=x^2 จงหา f(g(3))",
+        "primaryConcept": "function.composition",
+        "requiredConcepts": [
+            "function.evaluation",
+            "function.composition",
+            "algebra.simplify"
+        ],
+        "conceptKeys": [
+            "function.evaluation",
+            "function.composition",
+            "algebra.simplify"
+        ],
+        "mistakeKeys": [
+            "mistake.composition_order_error",
+            "mistake.substitution_error",
+            "mistake.algebra_simplify_error"
+        ],
+        "probeType": "main_assessment",
+        "difficulty": 0.52,
+        "difficultyBucket": "medium",
+        "estimatedTimeSec": 90,
+        "choices": [
+            {
+                "choiceId": "A",
+                "text": "19",
+                "isCorrect": true,
+                "mistakeId": null
+            },
+            {
+                "choiceId": "B",
+                "text": "49",
+                "isCorrect": false,
+                "mistakeId": "mistake.composition_order_error"
+            },
+            {
+                "choiceId": "C",
+                "text": "10",
+                "isCorrect": false,
+                "mistakeId": "mistake.substitution_error"
+            },
+            {
+                "choiceId": "D",
+                "text": "18",
+                "isCorrect": false,
+                "mistakeId": "mistake.algebra_simplify_error"
+            }
+        ]
+    },
+    {
+        "questionId": "func_eval_001",
+        "chapter": "function",
+        "status": "published",
+        "stem": "ถ้า f(x)=2x+1 จงหา f(3)",
+        "primaryConcept": "function.evaluation",
+        "requiredConcepts": [
+            "function.evaluation",
+            "algebra.simplify"
+        ],
+        "conceptKeys": [
+            "function.evaluation",
+            "algebra.simplify"
+        ],
+        "mistakeKeys": [
+            "mistake.substitution_error",
+            "mistake.algebra_simplify_error"
+        ],
+        "probeType": "prerequisite_probe",
+        "difficulty": 0.35,
+        "difficultyBucket": "easy",
+        "estimatedTimeSec": 60,
+        "choices": [
+            {
+                "choiceId": "A",
+                "text": "7",
+                "isCorrect": true,
+                "mistakeId": null
+            },
+            {
+                "choiceId": "B",
+                "text": "6",
+                "isCorrect": false,
+                "mistakeId": "mistake.algebra_simplify_error"
+            },
+            {
+                "choiceId": "C",
+                "text": "5",
+                "isCorrect": false,
+                "mistakeId": "mistake.substitution_error"
+            },
+            {
+                "choiceId": "D",
+                "text": "9",
+                "isCorrect": false,
+                "mistakeId": "mistake.substitution_error"
+            }
+        ]
+    },
+    {
+        "questionId": "alg_simplify_001",
+        "chapter": "algebra",
+        "status": "published",
+        "stem": "จงจัดรูป 2(3)+1",
+        "primaryConcept": "algebra.simplify",
+        "requiredConcepts": [
+            "algebra.simplify"
+        ],
+        "conceptKeys": [
+            "algebra.simplify"
+        ],
+        "mistakeKeys": [
+            "mistake.algebra_simplify_error"
+        ],
+        "probeType": "repair_probe",
+        "difficulty": 0.28,
+        "difficultyBucket": "easy",
+        "estimatedTimeSec": 45,
+        "choices": [
+            {
+                "choiceId": "A",
+                "text": "7",
+                "isCorrect": true,
+                "mistakeId": null
+            },
+            {
+                "choiceId": "B",
+                "text": "6",
+                "isCorrect": false,
+                "mistakeId": "mistake.algebra_simplify_error"
+            },
+            {
+                "choiceId": "C",
+                "text": "8",
+                "isCorrect": false,
+                "mistakeId": "mistake.algebra_simplify_error"
+            },
+            {
+                "choiceId": "D",
+                "text": "5",
+                "isCorrect": false,
+                "mistakeId": "mistake.algebra_simplify_error"
+            }
+        ]
+    },
+    {
+        "questionId": "func_comp_002",
+        "chapter": "function",
+        "status": "published",
+        "stem": "ถ้า f(x)=x+2 และ g(x)=3x จงหา f(g(2))",
+        "primaryConcept": "function.composition",
+        "requiredConcepts": [
+            "function.evaluation",
+            "function.composition",
+            "algebra.simplify"
+        ],
+        "conceptKeys": [
+            "function.evaluation",
+            "function.composition",
+            "algebra.simplify"
+        ],
+        "mistakeKeys": [
+            "mistake.composition_order_error",
+            "mistake.algebra_simplify_error"
+        ],
+        "probeType": "main_assessment",
+        "difficulty": 0.48,
+        "difficultyBucket": "medium",
+        "estimatedTimeSec": 80,
+        "choices": [
+            {
+                "choiceId": "A",
+                "text": "8",
+                "isCorrect": true,
+                "mistakeId": null
+            },
+            {
+                "choiceId": "B",
+                "text": "12",
+                "isCorrect": false,
+                "mistakeId": "mistake.composition_order_error"
+            },
+            {
+                "choiceId": "C",
+                "text": "6",
+                "isCorrect": false,
+                "mistakeId": "mistake.algebra_simplify_error"
+            },
+            {
+                "choiceId": "D",
+                "text": "5",
+                "isCorrect": false,
+                "mistakeId": "mistake.substitution_error"
+            }
+        ]
+    }
+]

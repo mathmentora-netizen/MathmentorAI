@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A-Level Math Tutor - คลังข้อสอบ</title>
+<style>
+  :root{
+    --navy:#1b2a47;
+    --navy-light:#28395c;
+    --cream:#f5f1e7;
+    --card:#ffffff;
+    --gold:#dba84a;
+    --gold-dark:#c2903a;
+    --green:#22c55e;
+    --green-bg:#e7f8ed;
+    --red:#ef4444;
+    --red-bg:#fdecec;
+    --text-dark:#1b2a47;
+    --text-muted:#6b7280;
+    --border:#e7e3d8;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Segoe UI', 'Noto Sans Thai', 'Sarabun', sans-serif;
+    background:var(--cream);
+    color:var(--text-dark);
+  }
+  html, body{height:100%;}
+  .app{display:flex; min-height:100vh;}
+  .sidebar{
+    width:260px; background:var(--navy); color:#fff; flex-shrink:0;
+    display:flex; flex-direction:column; padding:24px 0;
+  }
+  .brand{display:flex; align-items:center; gap:10px; padding:0 24px 24px; font-weight:600; font-size:16px;}
+  .brand .dot{width:8px; height:8px; border-radius:50%; background:var(--gold);}
+  .nav-item{
+    display:flex; align-items:center; gap:10px; padding:12px 24px; color:#c7cede;
+    font-size:14px; cursor:pointer;
+  }
+  .nav-item .dot{width:6px; height:6px; border-radius:50%; background:#5b6a8c; flex-shrink:0;}
+  .nav-item.active{background:var(--navy-light); color:#fff; font-weight:600;}
+  .nav-item.active .dot{background:var(--gold);}
+  .sidebar-footer{margin-top:auto; padding:16px 24px; display:flex; align-items:center; gap:10px; border-top:1px solid rgba(255,255,255,0.08);}
+  .avatar{width:36px; height:36px; border-radius:50%; background:var(--gold); display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--navy); flex-shrink:0;}
+  .sidebar-footer .name{font-size:14px; font-weight:600;}
+  .sidebar-footer .sub{font-size:12px; color:#9aa4bc;}
+
+  .main{flex:1; padding:36px 40px; max-width:1000px; margin:0 auto; width:100%;}
+  .view{display:none;}
+  .view.active{display:block;}
+
+  h1{font-size:24px; margin:0 0 6px;}
+  .subtitle{color:var(--text-muted); font-size:14px; margin:0 0 28px; line-height:1.6;}
+  .back-link{display:inline-flex; align-items:center; gap:6px; color:var(--text-muted); font-size:14px; text-decoration:none; cursor:pointer; margin-bottom:18px;}
+  .back-link:hover{color:var(--navy);}
+
+  .card{background:var(--card); border-radius:14px; border:1px solid var(--border); padding:24px; margin-bottom:20px;}
+
+  /* --- Exam detail --- */
+  .exam-header{display:flex; justify-content:space-between; align-items:flex-start; gap:20px;}
+  .exam-title{font-size:20px; font-weight:700; margin:0 0 8px;}
+  .exam-desc{color:var(--text-muted); font-size:14px; line-height:1.7; margin:0;}
+  .badge{display:inline-block; background:var(--gold); color:#fff; font-size:12px; font-weight:600; padding:4px 12px; border-radius:20px;}
+  .badge.outline{background:transparent; border:1px solid var(--border); color:var(--text-muted);}
+
+  .stat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin:24px 0;}
+  .stat-box{background:var(--cream); border-radius:12px; padding:16px; text-align:center;}
+  .stat-box .num{font-size:22px; font-weight:700; color:var(--navy);}
+  .stat-box .label{font-size:12px; color:var(--text-muted); margin-top:4px;}
+
+  .info-list{list-style:none; margin:0; padding:0;}
+  .info-list li{display:flex; gap:10px; padding:10px 0; border-bottom:1px solid var(--border); font-size:14px;}
+  .info-list li:last-child{border-bottom:none;}
+  .info-list .icon{color:var(--gold-dark); font-weight:700;}
+
+  .topic-tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
+  .tag{background:#eef1f8; color:var(--navy); font-size:12px; padding:6px 12px; border-radius:20px;}
+
+  /* --- Compact exam detail --- */
+  .detail-wrap{display:flex; align-items:center; justify-content:center; min-height:calc(100vh - 72px);}
+  .compact-card{width:100%; max-width:640px; background:var(--card); border-radius:20px; border:1px solid var(--border); padding:clamp(24px,4vw,44px) clamp(28px,5vw,56px);}
+  .compact-title{text-align:center; font-size:14px; color:var(--text-muted); margin:0 0 4px;}
+  .compact-name{text-align:center; font-size:22px; font-weight:700; margin:0 0 22px;}
+  .compact-divider{border:none; border-top:1px dashed var(--border); margin:0 0 20px;}
+  .compact-row{display:flex; justify-content:space-between; font-size:15px; margin-bottom:0; padding:12px 0; border-bottom:1px solid var(--border);}
+  .compact-row:last-of-type{border-bottom:none;}
+  .compact-row .k{color:var(--text-muted);}
+  .compact-row .v{font-weight:600; text-align:right;}
+  .compact-options{margin:20px 0 24px;}
+  .compact-options .opt-label{font-size:13px; font-weight:700; color:var(--text-muted); margin-bottom:10px;}
+  .opt-check{display:flex; align-items:center; gap:12px; font-size:14px; padding:7px 0; cursor:pointer;}
+  .opt-check input{width:17px; height:17px; accent-color:var(--gold-dark); cursor:pointer;}
+
+  .btn-primary{
+    background:var(--navy); color:#fff; border:none; padding:14px 28px; border-radius:10px;
+    font-size:15px; font-weight:600; cursor:pointer; width:100%;
+  }
+  .btn-primary:hover{background:var(--navy-light);}
+  .btn-secondary{
+    background:transparent; color:var(--navy); border:1px solid var(--border); padding:12px 24px;
+    border-radius:10px; font-size:14px; font-weight:600; cursor:pointer;
+  }
+  .btn-secondary:hover{background:var(--cream);}
+
+  /* --- Results summary --- */
+  .score-hero{text-align:center; padding:32px 20px;}
+  .score-circle{
+    width:150px; height:150px; border-radius:50%; margin:0 auto 16px;
+    background:conic-gradient(var(--gold) calc(var(--pct)*1%), var(--border) 0);
+    display:flex; align-items:center; justify-content:center; position:relative;
+  }
+  .score-circle::before{
+    content:''; position:absolute; width:118px; height:118px; border-radius:50%; background:var(--card);
+  }
+  .score-circle .score-text{position:relative; z-index:1; text-align:center;}
+  .score-circle .score-text .big{font-size:28px; font-weight:700; color:var(--navy); display:block;}
+  .score-circle .score-text .small{font-size:12px; color:var(--text-muted);}
+  .score-msg{font-size:15px; color:var(--text-muted); margin-top:4px;}
+
+  .result-stat-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .result-stat{background:var(--cream); border-radius:12px; padding:18px; text-align:center;}
+  .result-stat .num{font-size:20px; font-weight:700;}
+  .result-stat.correct .num{color:var(--green);}
+  .result-stat.wrong .num{color:var(--red);}
+  .result-stat .label{font-size:12px; color:var(--text-muted); margin-top:4px;}
+
+  .breakdown-row{display:flex; align-items:center; gap:12px; padding:10px 0; font-size:14px;}
+  .breakdown-row .name{flex:1;}
+  .breakdown-row .bar{flex:2; height:8px; background:var(--border); border-radius:4px; overflow:hidden;}
+  .breakdown-row .bar-fill{height:100%; background:var(--gold);}
+  .breakdown-row .pct{width:40px; text-align:right; color:var(--text-muted);}
+
+  .action-row{display:flex; gap:12px; margin-top:8px;}
+  .action-row .btn-primary{flex:2;}
+  .action-row .btn-secondary{flex:1;}
+
+  /* --- Answer key overview --- */
+  .qa-item{background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px 20px; margin-bottom:14px; cursor:pointer; transition:border-color .15s;}
+  .qa-item:hover{border-color:var(--gold);}
+  .qa-item-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;}
+  .qa-item-top .q-no{font-size:13px; font-weight:700; color:var(--text-muted);}
+  .status-pill{font-size:12px; font-weight:600; padding:3px 10px; border-radius:20px;}
+  .status-pill.correct{background:var(--green-bg); color:var(--green);}
+  .status-pill.wrong{background:var(--red-bg); color:var(--red);}
+  .qa-question{font-size:15px; font-weight:600; margin:0 0 8px;}
+  .qa-answer-row{display:flex; gap:8px; font-size:13px; color:var(--text-muted); align-items:center;}
+  .qa-answer-row .ans-value{color:var(--navy); font-weight:600;}
+  .qa-view-detail{font-size:13px; color:var(--gold-dark); font-weight:600; margin-top:10px; display:inline-flex; align-items:center; gap:4px;}
+
+  /* --- Detailed explanation --- */
+  .detail-nav{display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;}
+  .detail-nav .btn-secondary{padding:8px 16px; font-size:13px;}
+  .step-block{border-left:3px solid var(--gold); padding-left:18px; margin-bottom:20px; position:relative;}
+  .step-block .step-no{
+    position:absolute; left:-14px; top:0; width:26px; height:26px; border-radius:50%;
+    background:var(--gold); color:#fff; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center;
+  }
+  .step-block .step-title{font-weight:700; font-size:14px; margin:0 0 6px 8px;}
+  .step-block .step-body{font-size:14px; color:var(--text-dark); line-height:1.8; margin:0 0 0 8px; background:var(--cream); padding:12px 16px; border-radius:10px;}
+  .final-answer-box{background:var(--green-bg); border:1px solid #b9e8c9; border-radius:12px; padding:16px 20px; margin-top:8px;}
+  .final-answer-box .label{font-size:13px; color:var(--green); font-weight:700;}
+  .final-answer-box .value{font-size:16px; font-weight:700; margin-top:4px;}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="brand"><span class="dot"></span> A-Level Math Tutor</div>
+      <a href="/Dashboard/Dashboard.html" class="nav-item"><span class="dot"></span> Dashboard  </a>
+      <a href="/Results-summary/results-summary.html" class="nav-item"><span class="dot"></span> สรุปเนื้อหา  </a>
+      <a href="/Exam-bank/exam-flow (1).html" class="nav-item active"><span class="dot"></span> คลังข้อสอบ  </a>
+      <a href="/weakness-analysis/Wa.html" class="nav-item"><span class="dot"></span> วิเคราะห์จุดอ่อน  </a>
+      <a href="/ToDoList/todo-list.html" class="nav-item"><span class="dot"></span> To Do list  </a>
+    <div class="sidebar-footer">
+      <div class="avatar">ต</div>
+      <div>
+        <div class="name">ติน</div>
+        <div class="sub">ม.5 · เป้าหมาย A-Level</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+
+    <!-- VIEW 1: Exam Detail (compact) -->
+    <div class="view active" id="view-detail">
+      <a class="back-link" onclick="showView('bank')">← ออกจากแบบทดสอบ</a>
+
+      <div class="detail-wrap">
+      <div class="compact-card">
+        <p class="compact-title">รายละเอียดข้อสอบ</p>
+        <p class="compact-name">NETSAT 2568 ครั้งที่ 1</p>
+        <hr class="compact-divider">
+
+        <div class="compact-row"><span class="k">จำนวนข้อ</span><span class="v">30 ข้อ</span></div>
+        <div class="compact-row"><span class="k">เวลาแนะนำ</span><span class="v">60 นาที</span></div>
+        <div class="compact-row"><span class="k">บทที่พบ</span><span class="v">เซต, ฟังก์ชัน, สถิติ, ความน่าจะเป็น</span></div>
+        <div class="compact-row"><span class="k">ระดับโดยรวม</span><span class="v">กลาง</span></div>
+
+        <div class="compact-options">
+          <div class="opt-label">ตัวเลือกก่อนเริ่ม</div>
+          <label class="opt-check"><input type="checkbox" checked> จับเวลาเหมือนสอบจริง</label>
+          <label class="opt-check"><input type="checkbox"> เฉลยหลังทำครบทุกข้อ</label>
+          <label class="opt-check"><input type="checkbox"> สุ่มลำดับข้อ</label>
+        </div>
+
+        <button class="btn-primary" onclick="showView('results')">เริ่มทำข้อสอบ</button>
+      </div>
+      </div>
+    </div>
+
+    <!-- Placeholder bank view (just to allow back-link to go somewhere) -->
+    <div class="view" id="view-bank">
+      <h1>คลังข้อสอบ</h1>
+      <p class="subtitle">หน้านี้ใช้ดีไซน์เดิมของคลังข้อสอบที่มีอยู่แล้ว — คลิกชุดข้อสอบเพื่อดูรายละเอียด</p>
+      <div class="card" style="cursor:pointer;" onclick="showView('detail')">
+        <div class="exam-title">ชุดข้อสอบ: เซตและฟังก์ชัน (Set & Function)</div>
+        <p class="exam-desc">30 ข้อ · 45 นาที · ระดับปานกลาง</p>
+      </div>
+    </div>
+
+    <!-- VIEW 2: Results Summary (shown after quiz page, which reuses existing design) -->
+    <div class="view" id="view-results">
+      <h1>สรุปผลการทำข้อสอบ</h1>
+      <p class="subtitle">ชุดข้อสอบ: เซตและฟังก์ชัน (Set & Function) · ทำเมื่อ 6 กรกฎาคม 2569</p>
+
+      <div class="card">
+        <div class="score-hero">
+          <div class="score-circle" style="--pct:73;">
+            <div class="score-text"><span class="big">22/30</span><span class="small">73%</span></div>
+          </div>
+          <div class="score-msg">ทำได้ดีมาก! ยังพลาดเรื่อง inner derivative และการยูเนียนซ้อนกันอยู่บ้าง</div>
+        </div>
+
+        <div class="result-stat-grid">
+          <div class="result-stat correct"><div class="num">22</div><div class="label">ตอบถูก</div></div>
+          <div class="result-stat wrong"><div class="num">8</div><div class="label">ตอบผิด</div></div>
+          <div class="result-stat"><div class="num">18:32</div><div class="label">เวลาที่ใช้</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700; margin-bottom:14px;">สรุปผลตามหัวข้อ</div>
+        <div class="breakdown-row">
+          <span class="name">การดำเนินการของเซต</span>
+          <div class="bar"><div class="bar-fill" style="width:90%;"></div></div>
+          <span class="pct">90%</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="name">แผนภาพเวนน์-ออยเลอร์</span>
+          <div class="bar"><div class="bar-fill" style="width:80%;"></div></div>
+          <span class="pct">80%</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="name">ฟังก์ชัน</span>
+          <div class="bar"><div class="bar-fill" style="width:55%;"></div></div>
+          <span class="pct">55%</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="name">ความสัมพันธ์</span>
+          <div class="bar"><div class="bar-fill" style="width:65%;"></div></div>
+          <span class="pct">65%</span>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button class="btn-primary" onclick="showView('answerkey')">ดูเฉลยทั้งหมด</button>
+        <button class="btn-secondary" onclick="showView('bank')">กลับหน้าคลังข้อสอบ</button>
+      </div>
+    </div>
+
+    <!-- VIEW 3: Answer key overview (scrollable list) -->
+    <div class="view" id="view-answerkey">
+      <a class="back-link" onclick="showView('results')">← กลับไปหน้าสรุปผล</a>
+      <h1>เฉลยข้อสอบ</h1>
+      <p class="subtitle">ชุดข้อสอบ: เซตและฟังก์ชัน (Set & Function) · เลื่อนดูเฉลยคร่าวๆ ทีละข้อ หรือกดเข้าไปดูวิธีทำแบบละเอียด</p>
+
+      <div id="qa-list"></div>
+    </div>
+
+    <!-- VIEW 4: Detailed explanation -->
+    <div class="view" id="view-explain">
+      <div class="detail-nav">
+        <a class="back-link" style="margin:0;" onclick="showView('answerkey')">← กลับไปหน้าเฉลยทั้งหมด</a>
+        <div>
+          <button class="btn-secondary" onclick="navExplain(-1)">← ข้อก่อนหน้า</button>
+          <button class="btn-secondary" onclick="navExplain(1)">ข้อถัดไป →</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="badge outline" id="explain-qno">ข้อ 1 จาก 30</span>
+        <div class="exam-title" style="margin-top:14px;" id="explain-question"></div>
+
+        <div id="explain-steps" style="margin-top:24px;"></div>
+
+        <div class="final-answer-box">
+          <div class="label">คำตอบที่ถูกต้อง</div>
+          <div class="value" id="explain-final"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const views = ['detail','bank','results','answerkey','explain'];
+  function showView(name){
+    views.forEach(v=>{
+      document.getElementById('view-'+v).classList.remove('active');
+    });
+    document.getElementById('view-'+name).classList.add('active');
+    if(name==='answerkey') renderQAList();
+    if(name==='explain') renderExplain(currentExplainIndex);
+    window.scrollTo(0,0);
+  }
+
+  const questions = [
+    {q:"กำหนด A = {1,2,3}, B = {2,3,4} จงหา A ∩ B", correct:"{2, 3}", userCorrect:true,
+     steps:[
+       {t:"ทบทวนความหมายของ A ∩ B", b:"A ∩ B คือสมาชิกที่อยู่ใน A และ B พร้อมกันเท่านั้น"},
+       {t:"ตรวจสมาชิกทีละตัว", b:"A = {1,2,3}, B = {2,3,4} — สมาชิกที่ซ้ำกันคือ 2 และ 3"},
+       {t:"สรุปคำตอบ", b:"A ∩ B = {2, 3}"}
+     ]},
+    {q:"กำหนด A = {1,2,3}, B = {2,3,4} จงหา A ∪ B", correct:"{1, 2, 3, 4}", userCorrect:true,
+     steps:[
+       {t:"ทบทวนความหมายของ A ∪ B", b:"A ∪ B คือสมาชิกทั้งหมดที่อยู่ใน A หรือ B (นำสมาชิกทั้งสองเซตมารวมกัน ไม่ซ้ำ)"},
+       {t:"รวมสมาชิกทั้งหมด", b:"1, 2, 3 จาก A และ 2, 3, 4 จาก B รวมกันโดยตัดตัวที่ซ้ำออก"},
+       {t:"สรุปคำตอบ", b:"A ∪ B = {1, 2, 3, 4}"}
+     ]},
+    {q:"ให้ f(x) = 2x + 3 จงหา f(5)", correct:"13", userCorrect:false,
+     steps:[
+       {t:"แทนค่า x = 5 ลงในฟังก์ชัน", b:"f(5) = 2(5) + 3"},
+       {t:"คำนวณ", b:"= 10 + 3"},
+       {t:"สรุปคำตอบ", b:"f(5) = 13"}
+     ]},
+    {q:"ถ้า A มีสมาชิก 5 ตัว และ B มีสมาชิก 3 ตัว โดย A ∩ B = ∅ จงหา n(A ∪ B)", correct:"8", userCorrect:true,
+     steps:[
+       {t:"ใช้สูตร n(A ∪ B) = n(A) + n(B) − n(A ∩ B)", b:"เนื่องจาก A ∩ B = ∅ ดังนั้น n(A ∩ B) = 0"},
+       {t:"แทนค่า", b:"n(A ∪ B) = 5 + 3 − 0"},
+       {t:"สรุปคำตอบ", b:"n(A ∪ B) = 8"}
+     ]},
+    {q:"กำหนด U = {1,2,3,4,5}, A = {1,2} จงหา A' (คอมพลีเมนต์ของ A)", correct:"{3, 4, 5}", userCorrect:false,
+     steps:[
+       {t:"ทบทวนความหมายของคอมพลีเมนต์", b:"A' คือสมาชิกทั้งหมดใน U ที่ไม่อยู่ใน A"},
+       {t:"เทียบสมาชิกใน U กับ A", b:"U = {1,2,3,4,5}, A = {1,2} — ตัดสมาชิกของ A ออกจาก U"},
+       {t:"สรุปคำตอบ", b:"A' = {3, 4, 5}"}
+     ]}
+  ];
+  // pad to 30 with variations for demo scrolling
+  while(questions.length < 30){
+    const base = questions[questions.length % 5];
+    questions.push({...base, q: `(ข้อ ${questions.length+1}) ` + base.q});
+  }
+
+  function renderQAList(){
+    const list = document.getElementById('qa-list');
+    list.innerHTML = '';
+    questions.forEach((item, i)=>{
+      const div = document.createElement('div');
+      div.className = 'qa-item';
+      div.onclick = ()=>{ currentExplainIndex = i; showView('explain'); };
+      div.innerHTML = `
+        <div class="qa-item-top">
+          <span class="q-no">ข้อ ${i+1}</span>
+          <span class="status-pill ${item.userCorrect ? 'correct' : 'wrong'}">${item.userCorrect ? 'ตอบถูก' : 'ตอบผิด'}</span>
+        </div>
+        <div class="qa-question">${item.q}</div>
+        <div class="qa-answer-row">เฉลย: <span class="ans-value">${item.correct}</span></div>
+        <div class="qa-view-detail">ดูวิธีทำแบบละเอียด →</div>
+      `;
+      list.appendChild(div);
+    });
+  }
+
+  let currentExplainIndex = 0;
+  function renderExplain(i){
+    const item = questions[i];
+    document.getElementById('explain-qno').textContent = `ข้อ ${i+1} จาก ${questions.length}`;
+    document.getElementById('explain-question').textContent = item.q;
+    document.getElementById('explain-final').textContent = item.correct;
+    const stepsEl = document.getElementById('explain-steps');
+    stepsEl.innerHTML = '';
+    item.steps.forEach((s, idx)=>{
+      const block = document.createElement('div');
+      block.className = 'step-block';
+      block.innerHTML = `
+        <div class="step-no">${idx+1}</div>
+        <div class="step-title">${s.t}</div>
+        <div class="step-body">${s.b}</div>
+      `;
+      stepsEl.appendChild(block);
+    });
+  }
+  function navExplain(dir){
+    currentExplainIndex = Math.max(0, Math.min(questions.length-1, currentExplainIndex + dir));
+    renderExplain(currentExplainIndex);
+  }
+</script>
+</body>
+</html>

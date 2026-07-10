@@ -1,0 +1,41 @@
+body {
+    background: #ffffff;
+    text-align: center;
+    margin: 0px ;
+    padding: 0px;
+    width: Auto ;
+    height: Auto ;
+} 
+header{
+    background-color: #2479da;
+    text-align: center;
+    font-size: 16px ;
+    color: white ;
+    padding: 0px ;
+    margin: 0px ;
+    width: 100vw ;
+    height: 100px ;
+    float: left ;
+    box-sizing: border-box ;
+}
+header a[href]{
+    text-decoration: none ;
+    font-size: 16px ;
+    padding: 10px ;
+    color: white ;
+}
+a[href]:hover {
+  Color: #ffffff ;
+  font-size: 18px ;
+  transition: 0.5s ;
+  text-shadow:   
+        0 0 5px white,
+        0 0 15px white,
+        0 0 30px white,
+        0 0 50px white;
+}
+a[href]{
+  Color: #000000 ;
+  font-size: 18px ;
+  text-decoration: none ;
+}

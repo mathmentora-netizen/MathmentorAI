@@ -1,0 +1,42 @@
+{
+    "1cd1e21c-7143-4dd9-8845-b864d3a24a0d": {
+        "goal": {
+            "targetExam": "NETSAT",
+            "targetScore": null
+        },
+        "weaknessStudy": {
+            "dailyTargetMinutes": 30,
+            "preferredSessionMinutes": 30,
+            "preferredSessionPreset": "30",
+            "allowMultipleSessionsPerDay": true,
+            "sessionTimeOptions": [
+                {
+                    "label": "20 นาที",
+                    "value": 20,
+                    "minMinutes": 20,
+                    "maxMinutes": 20
+                },
+                {
+                    "label": "30 นาที",
+                    "value": 30,
+                    "minMinutes": 30,
+                    "maxMinutes": 30
+                },
+                {
+                    "label": "40 นาที",
+                    "value": 40,
+                    "minMinutes": 40,
+                    "maxMinutes": 40
+                },
+                {
+                    "label": "60+ นาที",
+                    "value": "60+",
+                    "minMinutes": 60,
+                    "maxMinutes": null
+                }
+            ],
+            "dailyTargetPreset": "30"
+        },
+        "updatedAt": "2026-07-10T16:54:05.595058Z"
+    }
+}

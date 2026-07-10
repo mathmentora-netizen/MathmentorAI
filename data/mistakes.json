@@ -1,0 +1,72 @@
+[
+    {
+        "id": "mistake.composition_order_error",
+        "label": "สลับลำดับฟังก์ชันประกอบ",
+        "directDiagnosisConcept": "function.composition",
+        "feedback": "ต้องทำฟังก์ชันด้านในก่อน เช่น f(g(3)) ต้องหา g(3) ก่อน",
+        "route": [
+            {
+                "targetConcept": "function.evaluation",
+                "probeType": "prerequisite_probe"
+            },
+            {
+                "targetConcept": "function.composition",
+                "probeType": "repair_probe"
+            }
+        ],
+        "possibleRootCauses": [
+            {
+                "conceptId": "function.evaluation",
+                "weight": 0.75
+            },
+            {
+                "conceptId": "function.composition",
+                "weight": 1.0
+            }
+        ]
+    },
+    {
+        "id": "mistake.algebra_simplify_error",
+        "label": "จัดรูปพีชคณิตผิด",
+        "directDiagnosisConcept": "algebra.simplify",
+        "feedback": "ตรวจขั้นตอนการแทนค่าและจัดรูปนิพจน์อีกครั้ง",
+        "route": [
+            {
+                "targetConcept": "algebra.simplify",
+                "probeType": "repair_probe"
+            }
+        ],
+        "possibleRootCauses": [
+            {
+                "conceptId": "algebra.simplify",
+                "weight": 1.0
+            }
+        ]
+    },
+    {
+        "id": "mistake.substitution_error",
+        "label": "แทนค่าผิด",
+        "directDiagnosisConcept": "function.evaluation",
+        "feedback": "ตรวจการแทนค่าตัวแปรในฟังก์ชันอีกครั้ง",
+        "route": [
+            {
+                "targetConcept": "function.evaluation",
+                "probeType": "repair_probe"
+            },
+            {
+                "targetConcept": "algebra.simplify",
+                "probeType": "prerequisite_probe"
+            }
+        ],
+        "possibleRootCauses": [
+            {
+                "conceptId": "function.evaluation",
+                "weight": 1.0
+            },
+            {
+                "conceptId": "algebra.simplify",
+                "weight": 0.6
+            }
+        ]
+    }
+]

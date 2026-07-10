@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>MathMentor Ai — เข้าสู่ระบบ</title>
+<link rel="stylesheet" href="/static/css/login.css">
+</head>
+<body>
+
+<div class="stage">
+
+  <!-- LEFT BRAND PANEL -->
+  <div class="brand">
+    <svg class="facets" viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="0,0 180,0 90,140" fill="#3b82f6" opacity="0.5"/>
+      <polygon points="180,0 320,0 250,160 90,140" fill="#1d4ed8" opacity="0.6"/>
+      <polygon points="320,0 600,0 600,180 380,260 250,160" fill="#60a5fa" opacity="0.35"/>
+      <polygon points="0,0 90,140 0,260" fill="#1e40af" opacity="0.7"/>
+      <polygon points="0,260 90,140 250,160 180,340 0,420" fill="#2563eb" opacity="0.5"/>
+      <polygon points="250,160 380,260 320,420 180,340" fill="#1e3a8a" opacity="0.55"/>
+      <polygon points="380,260 600,180 600,420 320,420" fill="#3b82f6" opacity="0.3"/>
+      <polygon points="0,420 180,340 220,560 0,620" fill="#1d4ed8" opacity="0.4"/>
+      <polygon points="180,340 320,420 280,600 220,560" fill="#60a5fa" opacity="0.3"/>
+      <polygon points="320,420 600,420 600,700 280,600" fill="#1e40af" opacity="0.35"/>
+      <polygon points="0,620 220,560 180,700 0,700" fill="#2563eb" opacity="0.45"/>
+      <polygon points="220,560 280,600 220,700 180,700" fill="#3b82f6" opacity="0.3"/>
+      <g stroke="#bfdbfe" stroke-width="1" opacity="0.5">
+        <line x1="0" y1="0" x2="90" y2="140"/>
+        <line x1="90" y1="140" x2="250" y2="160"/>
+        <line x1="250" y1="160" x2="380" y2="260"/>
+        <line x1="0" y1="260" x2="90" y2="140"/>
+        <line x1="0" y1="420" x2="180" y2="340"/>
+        <line x1="180" y1="340" x2="320" y2="420"/>
+        <line x1="320" y1="420" x2="280" y2="600"/>
+        <line x1="0" y1="620" x2="220" y2="560"/>
+      </g>
+      <g fill="#fff" opacity="0.85">
+        <circle cx="90" cy="140" r="3"/>
+        <circle cx="250" cy="160" r="3"/>
+        <circle cx="0" cy="260" r="2.5"/>
+        <circle cx="180" cy="340" r="3"/>
+        <circle cx="320" cy="420" r="2.5"/>
+        <circle cx="220" cy="560" r="3"/>
+        <circle cx="380" cy="260" r="2.5"/>
+      </g>
+    </svg>
+
+    <div class="brand-top"><span class="dot"></span> MATHMENTOR AI &nbsp;·&nbsp; LEARNING PLATFORM</div>
+
+    <div class="brand-mid">
+      <div class="kicker">Welcome back</div>
+      <h1>คณิตศาสตร์ที่<br><em>เข้าใจคุณ</em></h1>
+      <p>ผู้ช่วยติวคณิตศาสตร์ด้วย AI ที่ปรับการสอนให้เหมาะกับผู้เรียนรายบุคคล ทุกขั้นตอน ทุกโจทย์</p>
+    </div>
+
+    <div class="equation-strip">
+      <span>∑x²</span><span>√n</span><span>∫f(x)dx</span><span>π·r²</span>
+    </div>
+  </div>
+
+  <!-- RIGHT FORM PANEL -->
+  <div class="panel">
+    <div class="logo-row">
+      MATH<span class="accent">MENTOR</span><span class="ai-badge">Ai</span>
+    </div>
+    <div class="eyebrow">Connect Account</div>
+    <h2>เข้าสู่ระบบ</h2>
+
+    <form id="loginForm">
+      <div class="field">
+        <label for="gmail">อีเมล</label>
+        <input id="gmail" type="email" placeholder="กรอกอีเมลของคุณ" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="password">รหัสผ่าน</label>
+        <input id="password" type="password" placeholder="กรอกรหัสผ่านของคุณ" autocomplete="current-password" required>
+      </div>
+
+      <div class="row-between">
+        <label><input type="checkbox" style="accent-color:#2563eb;"> จดจำฉันไว้</label>
+        <a href="#">ลืมรหัสผ่าน?</a>
+      </div>
+
+      <p id="loginError" style="display:none; color:#dc2626; font-size:13px; margin:10px 0 0;"></p>
+
+      <button class="btn btn-primary" type="submit" id="loginBtn">เข้าสู่ระบบ</button>
+
+      <div class="divider">หรือ</div>
+    <a href="/register" class="btn btn-ghost">
+      สร้างบัญชีใหม่
+    </a>
+    </form>
+
+    <p class="footnote" style="margin-top:34px;">การเข้าสู่ระบบถือว่ายอมรับเงื่อนไขการใช้งานของ MathMentor Ai</p>
+  </div>
+
+</div>
+
+<script src="/static/js/api.js"></script>
+<script>
+  // ถ้า login อยู่แล้ว เข้า dashboard เลย
+  if (MM.token()) location.href = '/dashboard';
+
+  document.getElementById('loginForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var btn = document.getElementById('loginBtn');
+    var err = document.getElementById('loginError');
+    err.style.display = 'none';
+    btn.disabled = true;
+    btn.textContent = 'กำลังเข้าสู่ระบบ...';
+
+    var r = await MM.api('/login', {
+      method: 'POST',
+      body: {
+        gmail: document.getElementById('gmail').value.trim(),
+        password: document.getElementById('password').value
+      }
+    });
+
+    if (r.ok && r.data && r.data.token) {
+      MM.saveAuth(r.data.token, r.data.user);
+      location.href = '/dashboard';
+    } else {
+      err.textContent = (r.data && r.data.message) || 'เข้าสู่ระบบไม่สำเร็จ';
+      err.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'เข้าสู่ระบบ';
+    }
+  });
+</script>
+</body>
+</html>

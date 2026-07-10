@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To Do List</title>
+<link rel="stylesheet" href="/static/css/To-Do.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand"><span class="logo-dot"></span> MathMentor AI</div>
+    <nav class="side-nav">
+      <a href="/dashboard" class="side-link"><span class="dot-ico"></span> Dashboard  </a>
+      <a href="/review" class="side-link"><span class="dot-ico"></span> สรุปเนื้อหา  </a>
+      <a href="/past-exams" class="side-link"><span class="dot-ico"></span> คลังข้อสอบ  </a>
+      <a href="/weakness" class="side-link"><span class="dot-ico"></span> วิเคราะห์จุดอ่อน  </a>
+      <a href="/todo" class="side-link"><span class="dot-ico"></span> To Do list  </a>
+    </nav>
+    <div class="side-user">
+      <div class="avatar" id="userAvatar">?</div>
+      <div>
+        <p class="name" id="userName">…</p>
+        <p class="goal" id="userGoal">…</p>
+      </div>
+      <button class="side-gear" aria-label="ตั้งค่า" onclick="location.href='/dashboard?settings=1'">⚙</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="bg-deco" aria-hidden="true">
+      <span class="ring ring--a"></span><span class="ring ring--b"></span><span class="ring ring--c"></span>
+    </div>
+
+    <div class="main-inner">
+
+      <div class="main-head">
+        <div>
+          <h1>To Do List</h1>
+          <p>จากการสำรวจข้อมูล ระบบ AI วิเคราะห์จุดอ่อนและความสามารถปัจจุบันของคุณ เพื่อสร้างแผนการเรียนที่เหมาะสมที่สุดสำหรับวันนี้</p>
+        </div>
+        <!-- ปุ่มตั้งค่าอยู่ที่ sidebar ที่เดียว (เดิมซ้ำ 2 จุด) -->
+      </div>
+
+      <!-- AI INSIGHT -->
+      <div class="insight-panel">
+        <div class="insight-tag">◆ AI วิเคราะห์</div>
+        <div class="insight-grid" id="insightGrid">
+          <div class="insight-row">กำลังโหลดข้อมูลวิเคราะห์…</div>
+        </div>
+      </div>
+
+      <!-- CALENDAR + TASK PANEL -->
+      <div class="todo-grid">
+
+        <div class="panel">
+          <div class="cal-head">
+            <div class="cal-title" id="calTitle"></div>
+            <div class="cal-nav">
+              <button onclick="changeMonth(-1)" aria-label="เดือนก่อนหน้า">‹</button>
+              <button onclick="changeMonth(1)" aria-label="เดือนถัดไป">›</button>
+            </div>
+          </div>
+          <div class="cal-weekdays">
+            <span>อา</span><span>จ</span><span>อ</span><span>พ</span><span>พฤ</span><span>ศ</span><span>ส</span>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+
+        <div class="panel">
+          <div class="task-panel-head">
+            <h3 id="taskDayTitle">งานของวันนี้</h3>
+            <span class="task-count-pill" id="taskCountPill">0/0</span>
+          </div>
+          <div class="task-date-label" id="taskDateLabel"></div>
+          <div class="task-list" id="taskList"></div>
+          <div class="task-add-row">
+            <input id="taskInput" type="text" placeholder="เพิ่มสิ่งที่ต้องทำในวันนี้…" onkeydown="if(event.key==='Enter'){addTask();}">
+            <button class="task-add-btn" onclick="addTask()">เพิ่ม</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- PROGRESS TODAY -->
+      <div class="panel progress-card">
+        <div class="ptxt">
+          <h3>Progress Today</h3>
+          <p id="progressLabel">ความคืบหน้าของงานวันนี้</p>
+          <div class="ptrack"><i id="progressBar" style="width:0%;"></i></div>
+        </div>
+        <div class="pbig"><span id="progressPct">0</span><span>%</span></div>
+      </div>
+<script src="/static/js/api.js"></script>
+<script src="/static/js/ToDo.js"></script>
+    </div>
+  </main>
+</div>
+</body>
+</html>

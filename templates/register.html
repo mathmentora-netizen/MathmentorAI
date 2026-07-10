@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สมัครสมาชิก | MathMentor AI</title>
+<link rel="stylesheet" href="/static/css/Register.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="card">
+  <aside class="side">
+    <svg class="mesh" viewBox="0 0 420 640" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#ffffff" stroke-width="1" opacity=".18" fill="none">
+        <path d="M0 60 L120 20 L240 90 L380 30 L420 110"/>
+        <path d="M0 60 L60 180 L120 20"/>
+        <path d="M60 180 L240 90 L200 260 L380 30"/>
+        <path d="M200 260 L120 380 L60 180"/>
+        <path d="M200 260 L340 300 L420 110"/>
+        <path d="M120 380 L280 460 L340 300"/>
+        <path d="M280 460 L200 560 L120 380"/>
+        <path d="M280 460 L420 480 L340 300"/>
+        <path d="M200 560 L60 600 L120 380"/>
+        <path d="M200 560 L340 620 L420 480"/>
+      </g>
+      <g fill="#f5a524" opacity=".85">
+        <circle cx="120" cy="20" r="3"/><circle cx="240" cy="90" r="3"/><circle cx="60" cy="180" r="3"/>
+        <circle cx="200" cy="260" r="3"/><circle cx="340" cy="300" r="3"/><circle cx="280" cy="460" r="3"/>
+        <circle cx="120" cy="380" r="3"/><circle cx="200" cy="560" r="3"/><circle cx="60" cy="600" r="3"/>
+      </g>
+    </svg>
+    <div class="eyebrow"><span class="dot"></span> MATHMENTOR AI &nbsp;·&nbsp; LEARNING PLATFORM</div>
+    <div class="headline">
+      <div class="tag">JOIN US TODAY</div>
+      <h1>เริ่มต้นเส้นทาง<br>คณิตศาสตร์ที่<br><span class="accent">เข้าใจคุณ</span></h1>
+      <p>สมัครสมาชิกเพื่อรับการวางแผนการเรียนคณิตศาสตร์ที่ออกแบบมาสำหรับเป้าหมายและระดับของคุณโดยเฉพาะ</p>
+    </div>
+    <div class="foot">© 2026 MathMentor AI</div>
+  </aside>
+
+  <div class="form-side">
+    <div class="brand-row">
+      <span class="brand">MATH <span class="hl">MENTOR</span></span>
+      <span class="ai-badge">Ai</span>
+    </div>
+    <div class="connect">CREATE ACCOUNT</div>
+    <h2>สมัครสมาชิก</h2>
+
+    <form id="registerForm">
+      <div class="grid2">
+        <div class="field"><label>ชื่อ</label><input id="regFirstName" type="text" placeholder="กรอกชื่อของคุณ" required></div>
+        <div class="field"><label>นามสกุล</label><input id="regLastName" type="text" placeholder="กรอกนามสกุลของคุณ"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>อีเมล</label><input id="regGmail" type="email" placeholder="example@email.com" required></div>
+        <div class="field"><label>เบอร์โทรศัพท์</label><input id="regPhone" type="tel" placeholder="08X-XXX-XXXX"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>รหัสผ่าน</label><input id="regPassword" type="password" placeholder="กรอกรหัสผ่านของคุณ" required></div>
+        <div class="field"><label>ยืนยันรหัสผ่าน</label><input id="regPassword2" type="password" placeholder="ยืนยันรหัสผ่านอีกครั้ง" required></div>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label>เป้าหมาย</label>
+          <select id="regTargetExam" required>
+            <option value="">เลือกเป้าหมายของคุณ</option>
+            <option>สอบโรงเรียน</option>
+            <option>A-Level</option>
+            <option>NETSAT</option>
+            <option>เพิ่มเกรด</option>
+            <option>ปูพื้นฐาน</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>ระดับชั้น</label>
+          <select id="regGradeLevel" required>
+            <option value="">เลือกระดับชั้น</option>
+            <option>ม.4</option>
+            <option>ม.5</option>
+            <option>ม.6</option>
+            <option>ปวช.</option>
+            <option>อื่นๆ</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>เวลาเรียนต่อวัน</label>
+        <select id="regStudyTime" required>
+          <option value="">เลือกเวลาที่สะดวก</option>
+          <option value="5">5 min/day</option>
+          <option value="15">15 min/day</option>
+          <option value="30">30 min/day</option>
+          <option value="60">1 hour/day</option>
+          <option value="180">3+ hour/day</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <div class="section-label">เริ่มทำแบบทดสอบพื้นฐาน <span style="color:var(--muted); font-weight:400;">(ไม่บังคับ)</span></div>
+        <div class="toggle-row" id="placementToggle">
+          <label style="flex:1;">
+            <div class="toggle-btn" data-value="yes">ใช่</div>
+          </label>
+          <label style="flex:1;">
+            <div class="toggle-btn" data-value="no">ไม่</div>
+          </label>
+        </div>
+      </div>
+
+      <p id="regError" style="display:none; color:#dc2626; font-size:13px; margin:0 0 10px;"></p>
+
+      <button type="submit" class="submit-btn" id="regBtn">สมัครสมาชิก</button>
+    </form>
+
+    <div class="divider">หรือ</div>
+    <div class="login-link">มีบัญชีอยู่แล้ว? <a href="/">เข้าสู่ระบบ</a></div>
+  </div>
+</div>
+
+<script src="/static/js/api.js"></script>
+<script src="/static/js/Register.js"></script>
+
+</body>
+</html>

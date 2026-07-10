@@ -1,0 +1,12 @@
+{
+    "u001": {
+        "algebra.simplify": 0.74,
+        "function.evaluation": 0.58,
+        "function.composition": 0.42
+    },
+    "1cd1e21c-7143-4dd9-8845-b864d3a24a0d": {
+        "algebra.simplify": 0.57450396193308,
+        "function.composition": 0.5351052327138193,
+        "function.evaluation": 0.5246691386649095
+    }
+}

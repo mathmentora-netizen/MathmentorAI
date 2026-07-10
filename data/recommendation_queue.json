@@ -1,0 +1,1036 @@
+{
+    "rq_s_48573c15e2_alg_simplify_001": {
+        "queueId": "rq_s_48573c15e2_alg_simplify_001",
+        "sessionId": "s_48573c15e2",
+        "userId": "1cd1e21c-7143-4dd9-8845-b864d3a24a0d",
+        "currentQuestionId": "alg_simplify_001",
+        "masterySnapshot": {},
+        "sessionPlanSnapshot": {
+            "sessionId": "s_48573c15e2",
+            "userId": "1cd1e21c-7143-4dd9-8845-b864d3a24a0d",
+            "mode": "weakness_repair",
+            "status": "active",
+            "plannedMinutes": 30,
+            "plannedSessionPreset": "30",
+            "sessionTimeOptions": [
+                {
+                    "label": "20 นาที",
+                    "value": 20,
+                    "minMinutes": 20,
+                    "maxMinutes": 20
+                },
+                {
+                    "label": "30 นาที",
+                    "value": 30,
+                    "minMinutes": 30,
+                    "maxMinutes": 30
+                },
+                {
+                    "label": "40 นาที",
+                    "value": 40,
+                    "minMinutes": 40,
+                    "maxMinutes": 40
+                },
+                {
+                    "label": "60+ นาที",
+                    "value": "60+",
+                    "minMinutes": 60,
+                    "maxMinutes": null
+                }
+            ],
+            "plannedQuestionCount": 15,
+            "completedQuestionCount": 0,
+            "targetConceptPlan": [
+                {
+                    "conceptId": "algebra.simplify",
+                    "targetQuestionCount": 5,
+                    "completedQuestionCount": 0,
+                    "priority": 0.4375,
+                    "mastery": 0.5,
+                    "recentWrongRate": 0.0
+                },
+                {
+                    "conceptId": "algebra.linear_equation",
+                    "targetQuestionCount": 2,
+                    "completedQuestionCount": 0,
+                    "priority": 0.4375,
+                    "mastery": 0.5,
+                    "recentWrongRate": 0.0
+                },
+                {
+                    "conceptId": "algebra.factor",
+                    "targetQuestionCount": 2,
+                    "completedQuestionCount": 0,
+                    "priority": 0.4375,
+                    "mastery": 0.5,
+                    "recentWrongRate": 0.0
+                },
+                {
+                    "conceptId": "function.evaluation",
+                    "targetQuestionCount": 2,
+                    "completedQuestionCount": 0,
+                    "priority": 0.4375,
+                    "mastery": 0.5,
+                    "recentWrongRate": 0.0
+                },
+                {
+                    "conceptId": "function.composition",
+                    "targetQuestionCount": 2,
+                    "completedQuestionCount": 0,
+                    "priority": 0.4375,
+                    "mastery": 0.5,
+                    "recentWrongRate": 0.0
+                },
+                {
+                    "conceptId": "function.domain_range",
+                    "targetQuestionCount": 2,
+                    "completedQuestionCount": 0,
+                    "priority": 0.4375,
+                    "mastery": 0.5,
+                    "recentWrongRate": 0.0
+                }
+            ],
+            "recentQuestionIds": [],
+            "allowedChapters": [
+                "algebra",
+                "function"
+            ],
+            "createdAt": "2026-07-10T16:54:05.675981Z",
+            "updatedAt": "2026-07-10T16:54:05.676002Z"
+        },
+        "branches": [
+            {
+                "conditionValue": "correct",
+                "choiceId": "A",
+                "mistakeId": null,
+                "nextQuestionId": "func_comp_001",
+                "targetConcept": "algebra.simplify",
+                "probeType": "main_assessment",
+                "difficultyPolicy": "slightly_harder"
+            },
+            {
+                "conditionValue": "mistake.algebra_simplify_error",
+                "choiceId": "B",
+                "mistakeId": "mistake.algebra_simplify_error",
+                "nextQuestionId": "func_comp_001",
+                "targetConcept": "algebra.simplify",
+                "probeType": "repair_probe",
+                "difficultyPolicy": "same_or_easier"
+            },
+            {
+                "conditionValue": "mistake.algebra_simplify_error",
+                "choiceId": "C",
+                "mistakeId": "mistake.algebra_simplify_error",
+                "nextQuestionId": "func_comp_001",
+                "targetConcept": "algebra.simplify",
+                "probeType": "repair_probe",
+                "difficultyPolicy": "same_or_easier"
+            },
+            {
+                "conditionValue": "mistake.algebra_simplify_error",
+                "choiceId": "D",
+                "mistakeId": "mistake.algebra_simplify_error",
+                "nextQuestionId": "func_comp_001",
+                "targetConcept": "algebra.simplify",
+                "probeType": "repair_probe",
+                "difficultyPolicy": "same_or_easier"
+            }
+        ]
+    },
+    "rq_s_48573c15e2_func_comp_001": {
+        "queueId": "rq_s_48573c15e2_func_comp_001",
+        "sessionId": "s_48573c15e2",
+        "userId": "1cd1e21c-7143-4dd9-8845-b864d3a24a0d",
+        "currentQuestionId": "func_comp_001",
+        "masterySnapshot": {
+            "algebra.simplify": 0.5229448527984486
+        },
+        "sessionPlanSnapshot": {
+            "sessionId": "s_48573c15e2",
+            "userId": "1cd1e21c-7143-4dd9-8845-b864d3a24a0d",
+            "mode": "weakness_repair",
+            "status": "active",
+            "plannedMinutes": 30,
+            "plannedSessionPreset": "30",
+            "sessionTimeOptions": [
+                {
+                    "label": "20 นาที",
+                    "value": 20,
+                    "minMinutes": 20,
+                    "maxMinutes": 20
+                },
+                {
+                    "label": "30 นาที",
+                    "value": 30,
+                    "minMinutes": 30,
+                    "maxMinutes": 30
+                },
+                {
+                    "label": "40 นาที",
+                    "value": 40,
+                    "minMinutes": 40,
+                    "maxMinutes": 40
+                },
+                {
+                    "label": "60+ นาที",
+                    "value": "60+",
+                    "minMinutes": 60,
+                    "maxMinutes": null
+                }
+            ],
+            "plannedQuestionCount": 15,
+            "completedQuestionCount": 1,
+            "targetConceptPlan": [
+                {
+                    "conceptId": "algebra.simplify",
+                    "targetQuestionCount": 5,
+                    "completedQuestionCount": 1,
+                    "priority": 0.4375,
+                    "mastery": 0.5,
+                    "recentWrongRate": 0.0
+                },
+                {
+                    "conceptId": "algebra.linear_equation",
+                    "targetQuestionCount": 2,
+                    "completedQuestionCount": 0,
+                    "priority": 0.4375,
+                    "mastery": 0.5,
+                    "recentWrongRate": 0.0
+                },
+                {
+                    "conceptId": "algebra.factor",
+                    "targetQuestionCount": 2,
+                    "completedQuestionCount": 0,
+                    "priority": 0.4375,
+                    "mastery": 0.5,
+                    "recentWrongRate": 0.0
+                },
+                {
+                    "conceptId": "function.evaluation",
+                    "targetQuestionCount": 2,
+                    "completedQuestionCount": 0,
+                    "priority": 0.4375,
+                    "mastery": 0.5,
+                    "recentWrongRate": 0.0
+                },
+                {
+                    "conceptId": "function.composition",
+                    "targetQuestionCount": 2,
+                    "completedQuestionCount": 0,
+                    "priority": 0.4375,
+                    "mastery": 0.5,
+                    "recentWrongRate": 0.0
+                },
+                {
+                    "conceptId": "function.domain_range",
+                    "targetQuestionCount": 2,
+                    "completedQuestionCount": 0,
+                    "priority": 0.4375,
+                    "mastery": 0.5,
+                    "recentWrongRate": 0.0
+                }
+            ],
+            "recentQuestionIds": [],
+            "allowedChapters": [
+                "algebra",
+                "function"
+            ],
+            "createdAt": "2026-07-10T16:54:05.675981Z",
+            "updatedAt": "2026-07-10T16:54:20.622615Z"
+        },
+        "branches": [
+            {
+                "conditionValue": "correct",
+                "choiceId": "A",
+                "mistakeId": null,
+                "nextQuestionId": "func_comp_002",
+                "targetConcept": "algebra.simplify",
+                "probeType": "main_assessment",
+                "difficultyPolicy": "slightly_harder"
+            },
+            {
+                "conditionValue": "mistake.composition_order_error",
+                "choiceId": "B",
+                "mistakeId": "mistake.composition_order_error",
+                "nextQuestionId": "func_eval_001",
+                "targetConcept": "function.evaluation",
+                "probeType": "prerequisite_probe",
+                "difficultyPolicy": "same_or_easier"
+            },
+            {
+                "conditionValue": "mistake.substitution_error",
+                "choiceId": "C",
+                "mistakeId": "mistake.substitution_error",
+                "nextQuestionId": "func_eval_001",
+                "targetConcept": "function.evaluation",
+                "probeType": "repair_probe",
+                "difficultyPolicy": "same_or_easier"
+            },
+            {
+                "conditionValue": "mistake.algebra_simplify_error",
+                "choiceId": "D",
+                "mistakeId": "mistake.algebra_simplify_error",
+                "nextQuestionId": "func_comp_002",
+                "targetConcept": "algebra.simplify",
+                "probeType": "repair_probe",
+                "difficultyPolicy": "same_or_easier"
+            }
+        ]
+    },
+    "rq_s_48573c15e2_func_comp_002": {
+        "queueId": "rq_s_48573c15e2_func_comp_002",
+        "sessionId": "s_48573c15e2",
+        "userId": "1cd1e21c-7143-4dd9-8845-b864d3a24a0d",
+        "currentQuestionId": "func_comp_002",
+        "masterySnapshot": {
+            "algebra.simplify": 0.5381446221889541,
+            "function.composition": 0.48195075535042786,
+            "function.evaluation": 0.47111705260163766
+        },
+        "sessionPlanSnapshot": {
+            "sessionId": "s_48573c15e2",
+            "userId": "1cd1e21c-7143-4dd9-8845-b864d3a24a0d",
+            "mode": "weakness_repair",
+            "status": "active",
+            "plannedMinutes": 30,
+            "plannedSessionPreset": "30",
+            "sessionTimeOptions": [
+                {
+                    "label": "20 นาที",
+                    "value": 20,
+                    "minMinutes": 20,
+                    "maxMinutes": 20
+                },
+                {
+                    "label": "30 นาที",
+                    "value": 30,
+                    "minMinutes": 30,
+                    "maxMinutes": 30
+                },
+                {
+                    "label": "40 นาที",
+                    "value": 40,
+                    "minMinutes": 40,
+                    "maxMinutes": 40
+                },
+                {
+                    "label": "60+ นาที",
+                    "value": "60+",
+                    "minMinutes": 60,
+                    "maxMinutes": null
+                }
+            ],
+            "plannedQuestionCount": 15,
+            "completedQuestionCount": 3,
+            "targetConceptPlan": [
+                {
+                    "conceptId": "algebra.simplify",
+                    "targetQuestionCount": 5,
+                    "completedQuestionCount": 3,
+                    "priority": 0.4375,
+                    "mastery": 0.5,
+                    "recentWrongRate": 0.0
+                },
+                {
+                    "conceptId": "algebra.linear_equation",
+                    "targetQuestionCount": 2,
+                    "completedQuestionCount": 0,
+                    "priority": 0.4375,
+                    "mastery": 0.5,
+                    "recentWrongRate": 0.0
+                },
+                {
+                    "conceptId": "algebra.factor",
+                    "targetQuestionCount": 2,
+                    "completedQuestionCount": 0,
+                    "priority": 0.4375,
+                    "mastery": 0.5,
+                    "recentWrongRate": 0.0
+                },
+                {
+                    "conceptId": "function.evaluation",
+                    "targetQuestionCount": 2,
+                    "completedQuestionCount": 0,
+                    "priority": 0.4375,
+                    "mastery": 0.5,
+                    "recentWrongRate": 0.0
+                },
+                {
+                    "conceptId": "function.composition",
+                    "targetQuestionCount": 2,
+                    "completedQuestionCount": 0,
+                    "priority": 0.4375,
+                    "mastery": 0.5,
+                    "recentWrongRate": 0.0
+                },
+                {
+                    "conceptId": "function.domain_range",
+                    "targetQuestionCount": 2,
+                    "completedQuestionCount": 0,
+                    "priority": 0.4375,
+                    "mastery": 0.5,
+                    "recentWrongRate": 0.0
+                }
+            ],
+            "recentQuestionIds": [],
+            "allowedChapters": [
+                "algebra",
+                "function"
+            ],
+            "createdAt": "2026-07-10T16:54:05.675981Z",
+            "updatedAt": "2026-07-10T16:56:05.152227Z"
+        },
+        "branches": [
+            {
+                "conditionValue": "correct",
+                "choiceId": "A",
+                "mistakeId": null,
+                "nextQuestionId": "func_eval_001",
+                "targetConcept": "algebra.simplify",
+                "probeType": "main_assessment",
+                "difficultyPolicy": "slightly_harder"
+            },
+            {
+                "conditionValue": "mistake.composition_order_error",
+                "choiceId": "B",
+                "mistakeId": "mistake.composition_order_error",
+                "nextQuestionId": "func_eval_001",
+                "targetConcept": "function.evaluation",
+                "probeType": "prerequisite_probe",
+                "difficultyPolicy": "same_or_easier"
+            },
+            {
+                "conditionValue": "mistake.algebra_simplify_error",
+                "choiceId": "C",
+                "mistakeId": "mistake.algebra_simplify_error",
+                "nextQuestionId": "func_eval_001",
+                "targetConcept": "algebra.simplify",
+                "probeType": "repair_probe",
+                "difficultyPolicy": "same_or_easier"
+            },
+            {
+                "conditionValue": "mistake.substitution_error",
+                "choiceId": "D",
+                "mistakeId": "mistake.substitution_error",
+                "nextQuestionId": "func_eval_001",
+                "targetConcept": "function.evaluation",
+                "probeType": "repair_probe",
+                "difficultyPolicy": "same_or_easier"
+            }
+        ]
+    },
+    "rq_s_48573c15e2_func_eval_001": {
+        "queueId": "rq_s_48573c15e2_func_eval_001",
+        "sessionId": "s_48573c15e2",
+        "userId": "1cd1e21c-7143-4dd9-8845-b864d3a24a0d",
+        "currentQuestionId": "func_eval_001",
+        "masterySnapshot": {
+            "algebra.simplify": 0.5433034824640713,
+            "function.composition": 0.48195075535042786,
+            "function.evaluation": 0.48965306567242234
+        },
+        "sessionPlanSnapshot": {
+            "sessionId": "s_48573c15e2",
+            "userId": "1cd1e21c-7143-4dd9-8845-b864d3a24a0d",
+            "mode": "weakness_repair",
+            "status": "active",
+            "plannedMinutes": 30,
+            "plannedSessionPreset": "30",
+            "sessionTimeOptions": [
+                {
+                    "label": "20 นาที",
+                    "value": 20,
+                    "minMinutes": 20,
+                    "maxMinutes": 20
+                },
+                {
+                    "label": "30 นาที",
+                    "value": 30,
+                    "minMinutes": 30,
+                    "maxMinutes": 30
+                },
+                {
+                    "label": "40 นาที",
+                    "value": 40,
+                    "minMinutes": 40,
+                    "maxMinutes": 40
+                },
+                {
+                    "label": "60+ นาที",
+                    "value": "60+",
+                    "minMinutes": 60,
+                    "maxMinutes": null
+                }
+            ],
+            "plannedQuestionCount": 15,
+            "completedQuestionCount": 4,
+            "targetConceptPlan": [
+                {
+                    "conceptId": "algebra.simplify",
+                    "targetQuestionCount": 5,
+                    "completedQuestionCount": 4,
+                    "priority": 0.4375,
+                    "mastery": 0.5,
+                    "recentWrongRate": 0.0
+                },
+                {
+                    "conceptId": "algebra.linear_equation",
+                    "targetQuestionCount": 2,
+                    "completedQuestionCount": 0,
+                    "priority": 0.4375,
+                    "mastery": 0.5,
+                    "recentWrongRate": 0.0
+                },
+                {
+                    "conceptId": "algebra.factor",
+                    "targetQuestionCount": 2,
+                    "completedQuestionCount": 0,
+                    "priority": 0.4375,
+                    "mastery": 0.5,
+                    "recentWrongRate": 0.0
+                },
+                {
+                    "conceptId": "function.evaluation",
+                    "targetQuestionCount": 2,
+                    "completedQuestionCount": 0,
+                    "priority": 0.4375,
+                    "mastery": 0.5,
+                    "recentWrongRate": 0.0
+                },
+                {
+                    "conceptId": "function.composition",
+                    "targetQuestionCount": 2,
+                    "completedQuestionCount": 0,
+                    "priority": 0.4375,
+                    "mastery": 0.5,
+                    "recentWrongRate": 0.0
+                },
+                {
+                    "conceptId": "function.domain_range",
+                    "targetQuestionCount": 2,
+                    "completedQuestionCount": 0,
+                    "priority": 0.4375,
+                    "mastery": 0.5,
+                    "recentWrongRate": 0.0
+                }
+            ],
+            "recentQuestionIds": [],
+            "allowedChapters": [
+                "algebra",
+                "function"
+            ],
+            "createdAt": "2026-07-10T16:54:05.675981Z",
+            "updatedAt": "2026-07-10T16:56:10.847518Z"
+        },
+        "branches": [
+            {
+                "conditionValue": "correct",
+                "choiceId": "A",
+                "mistakeId": null,
+                "nextQuestionId": null,
+                "targetConcept": "algebra.linear_equation",
+                "probeType": "main_assessment",
+                "difficultyPolicy": "slightly_harder"
+            },
+            {
+                "conditionValue": "mistake.algebra_simplify_error",
+                "choiceId": "B",
+                "mistakeId": "mistake.algebra_simplify_error",
+                "nextQuestionId": null,
+                "targetConcept": "algebra.simplify",
+                "probeType": "repair_probe",
+                "difficultyPolicy": "same_or_easier"
+            },
+            {
+                "conditionValue": "mistake.substitution_error",
+                "choiceId": "C",
+                "mistakeId": "mistake.substitution_error",
+                "nextQuestionId": null,
+                "targetConcept": "function.evaluation",
+                "probeType": "repair_probe",
+                "difficultyPolicy": "same_or_easier"
+            },
+            {
+                "conditionValue": "mistake.substitution_error",
+                "choiceId": "D",
+                "mistakeId": "mistake.substitution_error",
+                "nextQuestionId": null,
+                "targetConcept": "function.evaluation",
+                "probeType": "repair_probe",
+                "difficultyPolicy": "same_or_easier"
+            }
+        ]
+    },
+    "rq_s_847e062774_func_comp_002": {
+        "queueId": "rq_s_847e062774_func_comp_002",
+        "sessionId": "s_847e062774",
+        "userId": "1cd1e21c-7143-4dd9-8845-b864d3a24a0d",
+        "currentQuestionId": "func_comp_002",
+        "masterySnapshot": {
+            "algebra.simplify": 0.5433034824640713,
+            "function.composition": 0.48195075535042786,
+            "function.evaluation": 0.48965306567242234
+        },
+        "sessionPlanSnapshot": {
+            "sessionId": "s_847e062774",
+            "userId": "1cd1e21c-7143-4dd9-8845-b864d3a24a0d",
+            "mode": "weakness_repair",
+            "status": "active",
+            "plannedMinutes": 30,
+            "plannedSessionPreset": "30",
+            "sessionTimeOptions": [
+                {
+                    "label": "20 นาที",
+                    "value": 20,
+                    "minMinutes": 20,
+                    "maxMinutes": 20
+                },
+                {
+                    "label": "30 นาที",
+                    "value": 30,
+                    "minMinutes": 30,
+                    "maxMinutes": 30
+                },
+                {
+                    "label": "40 นาที",
+                    "value": 40,
+                    "minMinutes": 40,
+                    "maxMinutes": 40
+                },
+                {
+                    "label": "60+ นาที",
+                    "value": "60+",
+                    "minMinutes": 60,
+                    "maxMinutes": null
+                }
+            ],
+            "plannedQuestionCount": 16,
+            "completedQuestionCount": 0,
+            "targetConceptPlan": [
+                {
+                    "conceptId": "function.composition",
+                    "targetQuestionCount": 6,
+                    "completedQuestionCount": 0,
+                    "priority": 0.6408,
+                    "mastery": 0.48195075535042786,
+                    "recentWrongRate": 0.5
+                },
+                {
+                    "conceptId": "function.evaluation",
+                    "targetQuestionCount": 5,
+                    "completedQuestionCount": 0,
+                    "priority": 0.5716,
+                    "mastery": 0.48965306567242234,
+                    "recentWrongRate": 0.3333333333333333
+                },
+                {
+                    "conceptId": "algebra.simplify",
+                    "targetQuestionCount": 5,
+                    "completedQuestionCount": 0,
+                    "priority": 0.4934,
+                    "mastery": 0.5433034824640713,
+                    "recentWrongRate": 0.25
+                }
+            ],
+            "recentQuestionIds": [],
+            "allowedChapters": [
+                "algebra",
+                "function"
+            ],
+            "createdAt": "2026-07-10T17:01:07.810650Z",
+            "updatedAt": "2026-07-10T17:01:07.810670Z"
+        },
+        "branches": [
+            {
+                "conditionValue": "correct",
+                "choiceId": "A",
+                "mistakeId": null,
+                "nextQuestionId": "func_comp_001",
+                "targetConcept": "function.composition",
+                "probeType": "main_assessment",
+                "difficultyPolicy": "slightly_harder"
+            },
+            {
+                "conditionValue": "mistake.composition_order_error",
+                "choiceId": "B",
+                "mistakeId": "mistake.composition_order_error",
+                "nextQuestionId": "func_eval_001",
+                "targetConcept": "function.evaluation",
+                "probeType": "prerequisite_probe",
+                "difficultyPolicy": "same_or_easier"
+            },
+            {
+                "conditionValue": "mistake.algebra_simplify_error",
+                "choiceId": "C",
+                "mistakeId": "mistake.algebra_simplify_error",
+                "nextQuestionId": "alg_simplify_001",
+                "targetConcept": "algebra.simplify",
+                "probeType": "repair_probe",
+                "difficultyPolicy": "same_or_easier"
+            },
+            {
+                "conditionValue": "mistake.substitution_error",
+                "choiceId": "D",
+                "mistakeId": "mistake.substitution_error",
+                "nextQuestionId": "func_eval_001",
+                "targetConcept": "function.evaluation",
+                "probeType": "repair_probe",
+                "difficultyPolicy": "same_or_easier"
+            }
+        ]
+    },
+    "rq_s_847e062774_func_comp_001": {
+        "queueId": "rq_s_847e062774_func_comp_001",
+        "sessionId": "s_847e062774",
+        "userId": "1cd1e21c-7143-4dd9-8845-b864d3a24a0d",
+        "currentQuestionId": "func_comp_001",
+        "masterySnapshot": {
+            "algebra.simplify": 0.5510489990990378,
+            "function.composition": 0.5080727380454774,
+            "function.evaluation": 0.4986188898521812
+        },
+        "sessionPlanSnapshot": {
+            "sessionId": "s_847e062774",
+            "userId": "1cd1e21c-7143-4dd9-8845-b864d3a24a0d",
+            "mode": "weakness_repair",
+            "status": "active",
+            "plannedMinutes": 30,
+            "plannedSessionPreset": "30",
+            "sessionTimeOptions": [
+                {
+                    "label": "20 นาที",
+                    "value": 20,
+                    "minMinutes": 20,
+                    "maxMinutes": 20
+                },
+                {
+                    "label": "30 นาที",
+                    "value": 30,
+                    "minMinutes": 30,
+                    "maxMinutes": 30
+                },
+                {
+                    "label": "40 นาที",
+                    "value": 40,
+                    "minMinutes": 40,
+                    "maxMinutes": 40
+                },
+                {
+                    "label": "60+ นาที",
+                    "value": "60+",
+                    "minMinutes": 60,
+                    "maxMinutes": null
+                }
+            ],
+            "plannedQuestionCount": 16,
+            "completedQuestionCount": 1,
+            "targetConceptPlan": [
+                {
+                    "conceptId": "function.composition",
+                    "targetQuestionCount": 6,
+                    "completedQuestionCount": 1,
+                    "priority": 0.6408,
+                    "mastery": 0.48195075535042786,
+                    "recentWrongRate": 0.5
+                },
+                {
+                    "conceptId": "function.evaluation",
+                    "targetQuestionCount": 5,
+                    "completedQuestionCount": 0,
+                    "priority": 0.5716,
+                    "mastery": 0.48965306567242234,
+                    "recentWrongRate": 0.3333333333333333
+                },
+                {
+                    "conceptId": "algebra.simplify",
+                    "targetQuestionCount": 5,
+                    "completedQuestionCount": 0,
+                    "priority": 0.4934,
+                    "mastery": 0.5433034824640713,
+                    "recentWrongRate": 0.25
+                }
+            ],
+            "recentQuestionIds": [],
+            "allowedChapters": [
+                "algebra",
+                "function"
+            ],
+            "createdAt": "2026-07-10T17:01:07.810650Z",
+            "updatedAt": "2026-07-10T17:01:11.391648Z"
+        },
+        "branches": [
+            {
+                "conditionValue": "correct",
+                "choiceId": "A",
+                "mistakeId": null,
+                "nextQuestionId": "func_eval_001",
+                "targetConcept": "function.composition",
+                "probeType": "main_assessment",
+                "difficultyPolicy": "slightly_harder"
+            },
+            {
+                "conditionValue": "mistake.composition_order_error",
+                "choiceId": "B",
+                "mistakeId": "mistake.composition_order_error",
+                "nextQuestionId": "func_eval_001",
+                "targetConcept": "function.evaluation",
+                "probeType": "prerequisite_probe",
+                "difficultyPolicy": "same_or_easier"
+            },
+            {
+                "conditionValue": "mistake.substitution_error",
+                "choiceId": "C",
+                "mistakeId": "mistake.substitution_error",
+                "nextQuestionId": "func_eval_001",
+                "targetConcept": "function.evaluation",
+                "probeType": "repair_probe",
+                "difficultyPolicy": "same_or_easier"
+            },
+            {
+                "conditionValue": "mistake.algebra_simplify_error",
+                "choiceId": "D",
+                "mistakeId": "mistake.algebra_simplify_error",
+                "nextQuestionId": "alg_simplify_001",
+                "targetConcept": "algebra.simplify",
+                "probeType": "repair_probe",
+                "difficultyPolicy": "same_or_easier"
+            }
+        ]
+    },
+    "rq_s_847e062774_func_eval_001": {
+        "queueId": "rq_s_847e062774_func_eval_001",
+        "sessionId": "s_847e062774",
+        "userId": "1cd1e21c-7143-4dd9-8845-b864d3a24a0d",
+        "currentQuestionId": "func_eval_001",
+        "masterySnapshot": {
+            "algebra.simplify": 0.5595247712736643,
+            "function.composition": 0.5351052327138193,
+            "function.evaluation": 0.5082970200388134
+        },
+        "sessionPlanSnapshot": {
+            "sessionId": "s_847e062774",
+            "userId": "1cd1e21c-7143-4dd9-8845-b864d3a24a0d",
+            "mode": "weakness_repair",
+            "status": "active",
+            "plannedMinutes": 30,
+            "plannedSessionPreset": "30",
+            "sessionTimeOptions": [
+                {
+                    "label": "20 นาที",
+                    "value": 20,
+                    "minMinutes": 20,
+                    "maxMinutes": 20
+                },
+                {
+                    "label": "30 นาที",
+                    "value": 30,
+                    "minMinutes": 30,
+                    "maxMinutes": 30
+                },
+                {
+                    "label": "40 นาที",
+                    "value": 40,
+                    "minMinutes": 40,
+                    "maxMinutes": 40
+                },
+                {
+                    "label": "60+ นาที",
+                    "value": "60+",
+                    "minMinutes": 60,
+                    "maxMinutes": null
+                }
+            ],
+            "plannedQuestionCount": 16,
+            "completedQuestionCount": 2,
+            "targetConceptPlan": [
+                {
+                    "conceptId": "function.composition",
+                    "targetQuestionCount": 6,
+                    "completedQuestionCount": 2,
+                    "priority": 0.6408,
+                    "mastery": 0.48195075535042786,
+                    "recentWrongRate": 0.5
+                },
+                {
+                    "conceptId": "function.evaluation",
+                    "targetQuestionCount": 5,
+                    "completedQuestionCount": 0,
+                    "priority": 0.5716,
+                    "mastery": 0.48965306567242234,
+                    "recentWrongRate": 0.3333333333333333
+                },
+                {
+                    "conceptId": "algebra.simplify",
+                    "targetQuestionCount": 5,
+                    "completedQuestionCount": 0,
+                    "priority": 0.4934,
+                    "mastery": 0.5433034824640713,
+                    "recentWrongRate": 0.25
+                }
+            ],
+            "recentQuestionIds": [],
+            "allowedChapters": [
+                "algebra",
+                "function"
+            ],
+            "createdAt": "2026-07-10T17:01:07.810650Z",
+            "updatedAt": "2026-07-10T17:01:13.672735Z"
+        },
+        "branches": [
+            {
+                "conditionValue": "correct",
+                "choiceId": "A",
+                "mistakeId": null,
+                "nextQuestionId": "alg_simplify_001",
+                "targetConcept": "function.evaluation",
+                "probeType": "main_assessment",
+                "difficultyPolicy": "slightly_harder"
+            },
+            {
+                "conditionValue": "mistake.algebra_simplify_error",
+                "choiceId": "B",
+                "mistakeId": "mistake.algebra_simplify_error",
+                "nextQuestionId": "alg_simplify_001",
+                "targetConcept": "algebra.simplify",
+                "probeType": "repair_probe",
+                "difficultyPolicy": "same_or_easier"
+            },
+            {
+                "conditionValue": "mistake.substitution_error",
+                "choiceId": "C",
+                "mistakeId": "mistake.substitution_error",
+                "nextQuestionId": "alg_simplify_001",
+                "targetConcept": "function.evaluation",
+                "probeType": "repair_probe",
+                "difficultyPolicy": "same_or_easier"
+            },
+            {
+                "conditionValue": "mistake.substitution_error",
+                "choiceId": "D",
+                "mistakeId": "mistake.substitution_error",
+                "nextQuestionId": "alg_simplify_001",
+                "targetConcept": "function.evaluation",
+                "probeType": "repair_probe",
+                "difficultyPolicy": "same_or_easier"
+            }
+        ]
+    },
+    "rq_s_847e062774_alg_simplify_001": {
+        "queueId": "rq_s_847e062774_alg_simplify_001",
+        "sessionId": "s_847e062774",
+        "userId": "1cd1e21c-7143-4dd9-8845-b864d3a24a0d",
+        "currentQuestionId": "alg_simplify_001",
+        "masterySnapshot": {
+            "algebra.simplify": 0.57450396193308,
+            "function.composition": 0.5351052327138193,
+            "function.evaluation": 0.5246691386649095
+        },
+        "sessionPlanSnapshot": {
+            "sessionId": "s_847e062774",
+            "userId": "1cd1e21c-7143-4dd9-8845-b864d3a24a0d",
+            "mode": "weakness_repair",
+            "status": "active",
+            "plannedMinutes": 30,
+            "plannedSessionPreset": "30",
+            "sessionTimeOptions": [
+                {
+                    "label": "20 นาที",
+                    "value": 20,
+                    "minMinutes": 20,
+                    "maxMinutes": 20
+                },
+                {
+                    "label": "30 นาที",
+                    "value": 30,
+                    "minMinutes": 30,
+                    "maxMinutes": 30
+                },
+                {
+                    "label": "40 นาที",
+                    "value": 40,
+                    "minMinutes": 40,
+                    "maxMinutes": 40
+                },
+                {
+                    "label": "60+ นาที",
+                    "value": "60+",
+                    "minMinutes": 60,
+                    "maxMinutes": null
+                }
+            ],
+            "plannedQuestionCount": 16,
+            "completedQuestionCount": 4,
+            "targetConceptPlan": [
+                {
+                    "conceptId": "function.composition",
+                    "targetQuestionCount": 6,
+                    "completedQuestionCount": 2,
+                    "priority": 0.6408,
+                    "mastery": 0.48195075535042786,
+                    "recentWrongRate": 0.5
+                },
+                {
+                    "conceptId": "function.evaluation",
+                    "targetQuestionCount": 5,
+                    "completedQuestionCount": 1,
+                    "priority": 0.5716,
+                    "mastery": 0.48965306567242234,
+                    "recentWrongRate": 0.3333333333333333
+                },
+                {
+                    "conceptId": "algebra.simplify",
+                    "targetQuestionCount": 5,
+                    "completedQuestionCount": 1,
+                    "priority": 0.4934,
+                    "mastery": 0.5433034824640713,
+                    "recentWrongRate": 0.25
+                }
+            ],
+            "recentQuestionIds": [],
+            "allowedChapters": [
+                "algebra",
+                "function"
+            ],
+            "createdAt": "2026-07-10T17:01:07.810650Z",
+            "updatedAt": "2026-07-10T17:01:24.227283Z"
+        },
+        "branches": [
+            {
+                "conditionValue": "correct",
+                "choiceId": "A",
+                "mistakeId": null,
+                "nextQuestionId": null,
+                "targetConcept": "function.composition",
+                "probeType": "main_assessment",
+                "difficultyPolicy": "slightly_harder"
+            },
+            {
+                "conditionValue": "mistake.algebra_simplify_error",
+                "choiceId": "B",
+                "mistakeId": "mistake.algebra_simplify_error",
+                "nextQuestionId": null,
+                "targetConcept": "algebra.simplify",
+                "probeType": "repair_probe",
+                "difficultyPolicy": "same_or_easier"
+            },
+            {
+                "conditionValue": "mistake.algebra_simplify_error",
+                "choiceId": "C",
+                "mistakeId": "mistake.algebra_simplify_error",
+                "nextQuestionId": null,
+                "targetConcept": "algebra.simplify",
+                "probeType": "repair_probe",
+                "difficultyPolicy": "same_or_easier"
+            },
+            {
+                "conditionValue": "mistake.algebra_simplify_error",
+                "choiceId": "D",
+                "mistakeId": "mistake.algebra_simplify_error",
+                "nextQuestionId": null,
+                "targetConcept": "algebra.simplify",
+                "probeType": "repair_probe",
+                "difficultyPolicy": "same_or_easier"
+            }
+        ]
+    }
+}

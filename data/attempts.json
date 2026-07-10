@@ -1,0 +1,90 @@
+[
+    {
+        "attemptId": "att-257411bf3d35",
+        "userId": "1cd1e21c-7143-4dd9-8845-b864d3a24a0d",
+        "sessionId": "s_48573c15e2",
+        "questionId": "alg_simplify_001",
+        "selectedChoiceId": "A",
+        "isCorrect": true,
+        "mistakeId": null,
+        "timeSpentSec": 15,
+        "answeredAt": "2026-07-10T16:54:20.620444Z"
+    },
+    {
+        "attemptId": "att-e28c19122b8d",
+        "userId": "1cd1e21c-7143-4dd9-8845-b864d3a24a0d",
+        "sessionId": "s_48573c15e2",
+        "questionId": "func_comp_001",
+        "selectedChoiceId": "A",
+        "isCorrect": true,
+        "mistakeId": null,
+        "timeSpentSec": 86,
+        "answeredAt": "2026-07-10T16:56:01.811669Z"
+    },
+    {
+        "attemptId": "att-06e7bdc7d4d3",
+        "userId": "1cd1e21c-7143-4dd9-8845-b864d3a24a0d",
+        "sessionId": "s_48573c15e2",
+        "questionId": "func_comp_002",
+        "selectedChoiceId": "B",
+        "isCorrect": false,
+        "mistakeId": "mistake.composition_order_error",
+        "timeSpentSec": 2,
+        "answeredAt": "2026-07-10T16:56:05.146726Z"
+    },
+    {
+        "attemptId": "att-1da051edf593",
+        "userId": "1cd1e21c-7143-4dd9-8845-b864d3a24a0d",
+        "sessionId": "s_48573c15e2",
+        "questionId": "func_eval_001",
+        "selectedChoiceId": "A",
+        "isCorrect": true,
+        "mistakeId": null,
+        "timeSpentSec": 4,
+        "answeredAt": "2026-07-10T16:56:10.845262Z"
+    },
+    {
+        "attemptId": "att-4810accaab79",
+        "userId": "1cd1e21c-7143-4dd9-8845-b864d3a24a0d",
+        "sessionId": "s_847e062774",
+        "questionId": "func_comp_002",
+        "selectedChoiceId": "A",
+        "isCorrect": true,
+        "mistakeId": null,
+        "timeSpentSec": 4,
+        "answeredAt": "2026-07-10T17:01:11.389190Z"
+    },
+    {
+        "attemptId": "att-562aa38c0a1e",
+        "userId": "1cd1e21c-7143-4dd9-8845-b864d3a24a0d",
+        "sessionId": "s_847e062774",
+        "questionId": "func_comp_001",
+        "selectedChoiceId": "A",
+        "isCorrect": true,
+        "mistakeId": null,
+        "timeSpentSec": 1,
+        "answeredAt": "2026-07-10T17:01:13.670004Z"
+    },
+    {
+        "attemptId": "att-210bbf1ba6c2",
+        "userId": "1cd1e21c-7143-4dd9-8845-b864d3a24a0d",
+        "sessionId": "s_847e062774",
+        "questionId": "func_eval_001",
+        "selectedChoiceId": "A",
+        "isCorrect": true,
+        "mistakeId": null,
+        "timeSpentSec": 4,
+        "answeredAt": "2026-07-10T17:01:18.758268Z"
+    },
+    {
+        "attemptId": "att-16edeb4b004d",
+        "userId": "1cd1e21c-7143-4dd9-8845-b864d3a24a0d",
+        "sessionId": "s_847e062774",
+        "questionId": "alg_simplify_001",
+        "selectedChoiceId": "A",
+        "isCorrect": true,
+        "mistakeId": null,
+        "timeSpentSec": 4,
+        "answeredAt": "2026-07-10T17:01:24.225073Z"
+    }
+]

@@ -1,0 +1,26 @@
+[
+    {
+        "sessionId": "s_48573c15e2",
+        "userId": "1cd1e21c-7143-4dd9-8845-b864d3a24a0d",
+        "mode": "weakness_repair",
+        "status": "completed",
+        "plannedMinutes": 30,
+        "actualMinutes": 2,
+        "plannedQuestionCount": 15,
+        "completedQuestionCount": 4,
+        "startedAt": "2026-07-10T16:54:05.678875Z",
+        "endedAt": "2026-07-10T16:56:11.804020Z"
+    },
+    {
+        "sessionId": "s_847e062774",
+        "userId": "1cd1e21c-7143-4dd9-8845-b864d3a24a0d",
+        "mode": "weakness_repair",
+        "status": "completed",
+        "plannedMinutes": 30,
+        "actualMinutes": 1,
+        "plannedQuestionCount": 16,
+        "completedQuestionCount": 4,
+        "startedAt": "2026-07-10T17:01:07.833847Z",
+        "endedAt": "2026-07-10T17:02:06.932381Z"
+    }
+]
